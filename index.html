@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT programme navigator</title>
+<meta name="description" content="Step-by-step guide to an SAI Regenerating Together programme: set-up, outcomes, baseline, monitoring, verification and the farmer year-3 bonus check.">
+<meta property="og:title" content="Regenerating Together, step by step">
+<meta property="og:description" content="From starting an SAI RT programme to deciding whether a farmer earns the year-3 bonus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231b6b3a'/%3E%3Cpath d='M12 20v-8M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* VOICE work tool for a programme team: calm, plain words, one thing at a time
+   IDEA a field route card: six stations from set-up to the farmer's bonus, each step a ticket you open when you reach it
+   PICTURE the station rail across the top and the open step beneath it; the bonus verdict is the last station's large result
+   COLOUR white / night green ground; SAI impact colours soil #9B2226, water #283A8C, biodiversity #1B6B3A, climate #C68A00; green leads
+   TYPE Archivo wide 800 for titles and numbers + Inter for text
+   LAYOUT title row, rail full width, one open step card; tables scroll inside their card on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#13201a,#e8efe9);--mute:light-dark(#56635b,#a9b8ae);--line:light-dark(#d8ded9,#2c3a31);--panel:light-dark(#f3f6f2,#16221b);--g:light-dark(#1b6b3a,#5cc489);--g2:light-dark(#e3f1e6,#1d3526);--soil:light-dark(#9b2226,#e8736b);--water:light-dark(#283a8c,#93a6f2);--bio:light-dark(#1b6b3a,#5cc489);--clim:light-dark(#b07a00,#f0c24f);--warn:light-dark(#a15c00,#f0b45a);--warnbg:light-dark(#fff4e0,#33270f);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdecea,#3a1916);--okbg:light-dark(#e3f1e6,#1d3526)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:24px 0 14px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.sub{color:var(--mute);margin:8px 0 0;max-width:64ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--g);border-color:var(--g);color:var(--bg)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+/* rail */
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:16px 0 22px;padding:0;list-style:none}
+.rail button{width:100%;text-align:left;border:0;border-top:6px solid var(--line);background:none;padding:10px 4px 6px;min-height:72px;display:flex;flex-direction:column;gap:2px}
+.rail button .no{font:800 22px Archivo,sans-serif;font-stretch:112%;line-height:1}
+.rail button .nm{font-size:14px;font-weight:600;line-height:1.2}
+.rail button .ct{font-size:13px;color:var(--mute)}
+.rail button.on{border-top-color:var(--g)}
+.rail button.on .no{color:var(--g)}
+.rail button.full{border-top-color:color-mix(in srgb,var(--g) 45%,var(--line))}
+.rail button.last .nm::after{content:" ★";color:var(--clim)}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:10px;margin-bottom:40px}
+.step{border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.step.open{border-color:var(--ink)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px}
+.ico{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--g);background:var(--g2);color:var(--g);display:grid;place-items:center;position:relative;flex:none}
+.ico svg{width:26px;height:26px}
+.ico::after{content:"i";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:var(--g);color:var(--bg);font:700 12px/20px Inter,sans-serif;text-align:center}
+.ico:hover{background:var(--g);color:var(--bg)}
+.stitle{border:0;background:none;text-align:left;padding:0;display:block}
+.stitle .t{font:700 18px/1.25 Archivo,sans-serif;font-stretch:104%}
+.stitle .n{color:var(--mute);font-weight:600;margin-right:6px}
+.stitle .d{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.pill{font-size:13px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.pill.done{background:var(--okbg);color:var(--g)}
+.pill.todo{background:var(--panel);color:var(--mute)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.sbody{padding:4px 16px 16px 76px}
+.sbody p{margin:0 0 10px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.msg{border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.msg.ok{background:var(--okbg)}
+.msg.warn{background:var(--warnbg)}
+.msg.bad{background:var(--badbg)}
+.small{font-size:13.5px;color:var(--mute)}
+.ex{font-size:13px;color:var(--mute);font-style:italic}
+/* forms */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input[type=text],input[type=number],input[type=password],select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:42px;width:100%}
+input.num{width:76px;padding:6px;min-height:38px;text-align:right}
+textarea{min-height:64px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px}
+.chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--g)}
+/* scoring */
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.crit .cn{display:flex;gap:8px;align-items:center;font-weight:600}
+.crit .ca{font-size:13px;color:var(--mute);font-weight:500}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--bg);min-width:44px;min-height:40px;font-weight:700;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button.r1[aria-pressed=true]{background:var(--g);color:#fff}
+.seg button.r2[aria-pressed=true]{background:var(--clim);color:#fff}
+.seg button.r3[aria-pressed=true]{background:var(--soil);color:#fff}
+.mini{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:700 13px Inter,sans-serif;color:var(--g);flex:none;display:inline-grid;place-items:center;padding:0}
+.mini:hover{border-color:var(--g)}
+/* outcomes */
+.orow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(90px,30%) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.orow.na{opacity:.55}
+.bar{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.d-s{background:var(--soil)}.d-w{background:var(--water)}.d-b{background:var(--bio)}.d-c{background:var(--clim)}.d-off{background:var(--line)}
+.sc{font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;background:var(--panel);color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;border-radius:12px;padding:2px 8px;background:var(--panel);white-space:nowrap}
+.chip b{color:var(--g)}
+/* tables */
+.scroll{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:12.5px;font-weight:700;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--g)}
+.tag.no{background:var(--badbg);color:var(--bad)}
+.tag.mid{background:var(--warnbg);color:var(--warn)}
+.tag.na{background:var(--panel);color:var(--mute)}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:10px 0}
+.chain div{border:1.5px solid var(--ink);border-radius:8px;padding:10px;position:relative;font-size:14px}
+.chain div b{display:block;font:800 16px Archivo,sans-serif;font-stretch:108%}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:30%;font-weight:700}
+.chain.act div{border-color:var(--g)}
+/* verdict */
+.verdict{border-radius:12px;padding:18px 20px;margin:4px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.verdict.ok{background:var(--okbg)}
+.verdict.no{background:var(--badbg)}
+.verdict .big{font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.verdict h2{font-size:22px}
+.reasons{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.reasons li{padding:2px 0}
+.spark{width:86px;height:26px;display:block}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+details{border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgb(0 0 0 / .45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.show{display:flex}
+.card{background:var(--bg);color:var(--ink);border-radius:12px;max-width:720px;width:100%;max-height:min(86vh,900px);overflow:auto;padding:20px 22px;box-shadow:0 10px 40px rgb(0 0 0 / .3)}
+.card h2{font-size:24px;margin-bottom:10px;padding-right:44px}
+.card h3{font:700 15px Inter,sans-serif;margin:14px 0 4px;color:var(--g)}
+.card p{margin:0 0 8px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:3px 0}
+.src{font-size:14px;background:var(--panel);border-radius:6px;padding:8px 10px;margin-top:12px}
+.x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.pre{white-space:pre-line}
+footer{border-top:1px solid var(--line);padding:16px 0 30px;font-size:13px;color:var(--mute)}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:14.5px}
+.status.strong{background:var(--panel);border-radius:10px;padding:10px 12px}
+.status .stl{flex:1 1 300px}
+.badge{display:inline-block;background:var(--g);color:var(--bg);font-weight:700;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:4px}
+.link{background:none;border:0;padding:0;color:var(--g);text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
+.btn[disabled]{opacity:.5;cursor:default}
+.card label.f{margin-top:10px}
+.card ol{margin:6px 0 0;padding-left:20px}
+.card ol li{margin:3px 0}
+@media(max-width:820px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.sbody{padding:4px 14px 16px}.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chain div:nth-child(2)::after{display:none}.orow{grid-template-columns:auto minmax(0,1fr) auto}.orow .bar{display:none}}
+@media(max-width:520px){.shead{grid-template-columns:auto minmax(0,1fr)}.shead .pill{grid-column:2;justify-self:start}.chain{grid-template-columns:minmax(0,1fr)}.chain div::after{display:none}.verdict{grid-template-columns:minmax(0,1fr)}.rail button .nm{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.step{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="hrow">
+<div><h1>Regenerating Together, step by step</h1>
+<p class="sub">From starting a programme to deciding whether a farmer earns the year-3 bonus. Open one step at a time; tap a step's icon for the plain explanation and the SAI source.</p></div>
+<div class="tools" id="tools"><button class="btn" data-act="map">How it fits together</button></div>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+</header>
+<ol class="rail" id="rail" aria-label="Phases"></ol>
+<main class="steps" id="steps"></main>
+<footer>Built from SAI Platform Regenerating Together v2.0 (June 2026): Framework Implementation Guide (FIG), Outcome Quantification Guide (OQG), Continuous Improvement Guide (CIG), Context Analysis Guide (CAG) and Assessment Tool. Page numbers are those printed in each guide. Payment amounts, thresholds and bonus tests are programme choices, not SAI rules. The level shown is indicative: only an SAI verification audit confirms it. Programme settings and step texts are set by the programme owner; farmer entries you type stay in this browser only. Version 3 December 2026. <button class="link" data-act="owner">Programme owner: sign in to publish changes</button></footer>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt"><div class="card" id="ovc"></div></div>
+<script>
+{
+const CRIT=[{"n":"Soil erosion","a":"Soil","obj":"Assess the structural risk of topsoil loss due to water and wind erosion at farm level, considering both biophysical exposure and soil management practices.","s":["Low structural exposure and/or strong mitigation practices in place.\nTypical characteristics may include:\n・Permanent or frequent soil cover\n・Minimal or conservation tillage\n・Stable soil structure\n・No observable signs of erosion\n・Erosion control measures adapted to local conditions\nRisk is considered effectively managed under current conditions.","Moderate exposure and/or partial mitigation practices.\nTypical characteristics may include:\n・Seasonal bare soil\n・Conventional tillage practices\n・Localized or minor visible erosion signs\n・Mitigation practices present but inconsistently applied\nRisk is present and partially managed.","High exposure and insufficient mitigation practices.\nTypical characteristics may include:\n・Frequent or prolonged bare soil\n・Intensive tillage on sloping or vulnerable soils\n・Visible rill or gully erosion\n・Absence of erosion control measures\nRisk of topsoil loss is significant under current management."],"ev":["Farm-level documentation of soil management practices and site characteristics.\nDirect field observations or documented agronomic assessments available.\nNo additional justification required.","Aggregated supplyshed-level data or regional agronomic information used as proxy.\nShort explanation recommended describing representativeness.","Public regional erosion risk maps, climatic exposure data or modeled proxies used.\nJustification recommended explaining data limitations and contextual relevance."],"db":"Global Soil Erosion Modelling (GloSEM - JRC)\nhttps://esdac.jrc.ec.europa.eu/\nFAO Global Soil Erosion Map\nhttps://data.apps.fao.org/\nISRIC - SoilGrids\nhttps://soilgrids.org/"},{"n":"Soil fertility loss","a":"Soil","obj":"Assess the structural risk of long-term soil fertility decline at farm level, based on soil organic matter management, soil disturbance intensity, biomass balance and crop system design.","s":["Management practices structurally maintain soil fertility and support long-term soil functioning.\nTypical characteristics may include:\n・Consistent residue retention or organic amendments\n・Frequent soil cover / covercrop usage\n・Reduced or conservation tillage\n・Crop rotation, preferably including legumes\n・Regular organic amendments where biomass is removed\n・Positive biomass restitution versus export balance\nApplicable when pasture is the dominant land use :\n・Overgrazing risk are identified and managed (reasonable livestock density per hectare and pasture rest period implemented).\nRisk of long-term fertility decline is low under current management.","Partial implementation of fertility-supporting practices.\nTypical characteristics may include:\n・Inconsistent residue retention\n・Conventional tillage practices\n・Limited use of cover crops\n・Crop specialization\n・Limited organic amendments restitution (residues, OM inputs...)\n・Neutral biomass restitution versus export balance\nApplicable when pasture is the dominant land use :\n・Overgrazing risks are partially managed (some control of livestock density or pasture rest periods), but measures are not fully implemented or consistent.\nRisk of fertility decline is present but partially managed.","Management practices likely to degrade soil fertility over time.\nTypical characteristics may include:\n・Frequent residue removal without restitution\n・Intensive or repeated soil disturbance\n・Limited or no soil cover\n・Monocropping or low diversification\n・Minimal or no organic amendments restitution (residues, OM inputs...)\n・Negative biomass restitution versus export balance\nApplicable when pasture is the dominant land use :\n・No overgrazing risk management is in place (livestock density too high or continuous grazing management).\nRisk of fertility decline is significant under current management."],"ev":["Farm-level documentation of soil management practices and crop system design.\nField observations or agronomic records available.","Aggregated supplyshed-level management data used as proxy.\nShort explanation recommended describing representativeness.","Regional practice data or modeled assumptions used.\nJustification recommended explaining data limitations and contextual relevance."],"db":"ISRIC - SoilGrids\nhttps://soilgrids.org/\nFAO Global Soil Organic Carbon Map (GSOCmap)\nhttps://www.fao.org/global-soil-partnership/gsocmap\nFAO Global Soil Degradation Map (GLASOD)\nhttps://www.fao.org/"},{"n":"Soil salinity","a":"Soil","obj":"Assess the structural risk of soil salinity accumulation at farm level, primarily based on regional exposure and moderated by irrigation and drainage management practices.","s":["Regional salinity exposure is low or negligible,\nOR exposure is moderate but effectively mitigated through appropriate irrigation and drainage practices.\nTypical characteristics may include:\n・Non-arid climate or low salinity region\n・Limited irrigation dependency\n・Adequate drainage conditions\n・No observable salinity signs\nRisk of salinity accumulation is low under current conditions.","Regional salinity exposure is present, with partial mitigation through management practices.\nTypical characteristics may include:\n・Irrigation-dependent systems in moderate-risk zones\n・Variable drainage conditions\n・Limited monitoring of water quality\n・Localized signs of salinity\nRisk of salinity accumulation is present but partially managed.","Regional salinity exposure is high, management practices are insufficient to prevent salt accumulation.\nTypical characteristics may include:\n・Irrigation in arid or high-salinity zones\n・Poor or absent drainage\n・Use of saline irrigation water\n・Visible and widespread salinity symptoms\nRisk of salinity accumulation is significant under current conditions."],"ev":["Farm-level salinity assessment or EC measurements available.\nLocal irrigation and drainage data documented.","Regional salinity maps combined with documented farm management practices.\nShort explanation recommended describing representativeness.","Regional datasets only.\nJustification recommended explaining data limitations and contextual relevance."],"db":"FAO Global Map of Salt-Affected Soils (GSASmap)\nhttps://www.fao.org/global-soil-partnership/gsasmap\nISRIC - SoilGrids\nhttps://soilgrids.org/\nOpenLandMap\nhttps://openlandmap.org/\nGlobal Aridity Index (CGIAR / UNEP)\nhttps://cgiarcsi.community/data/global-aridity-index\nFAO Aquastat - Irrigation data\nhttps://www.fao.org/aquastat"},{"n":"Soil compaction","a":"Soil","obj":"Assess the structural risk of soil compaction at farm level, considering soil sensitivity, mechanical pressure from field operations, and mitigation practices.","s":["Soil compaction risk is structurally limited due to appropriate traffic and soil management practices.\nTypical characteristics may include:\n・Controlled or reduced machinery traffic\n・Avoidance of operations under wet conditions\n・Practices supporting soil structure (e.g., diversified rotations, reduced tillage, use of covercrops)\n・No persistent signs of compaction\nApplicable when pasture is the dominant land use:\n・Stocking density and grazing rotation adapted to soil sensitivity and seasonal conditions\n・Livestock excluded from wet or structurally sensitive areas during high-risk periods\n・No persistent signs of poaching or hoof compaction\n・High-traffic zones (gateways, water points) actively managed to limit concentrated pressure\nRisk of structural compaction is low under current management.","Mechanical pressure is present and partially mitigated.\nTypical characteristics may include:\n・Frequent machinery traffic\n・Occasional operations under suboptimal soil moisture conditions\n・Limited traffic control measures\n・Localized or seasonal signs of compaction\nApplicable when pasture is the dominant land use:\n・Stocking density partially managed but overload periods present during certain seasons\n・Grazing rotation inconsistently applied, with limited rest periods on sensitive soils\n・Localized poaching or hoof compaction signs in high-traffic areas (gateways, water points, feeding zones)\n・Livestock access to wet soils occasionally unmanaged\nRisk of compaction is present but partially managed.","Mechanical pressure is significant and mitigation practices are insufficient.\nTypical characteristics may include:\n・Heavy machinery use without traffic management\n・Repeated operations on wet soils\n・Visible and recurring rutting or root restriction\n・Persistent waterlogging linked to soil structure\nApplicable when pasture is the dominant land use:\n・High stocking density and/or continuous grazing without rotation on sensitive or wet soils\n・Persistent and widespread poaching or compaction from hoof pressure\n・Livestock repeatedly accessing wet soils without restriction\n・Significant bare soil, compaction or structural degradation visible in high-traffic pastoral zones (gateways, drinking points, feeding areas)\nRisk of structural compaction is significant under current management."],"ev":["Farm-level documentation of machinery use, traffic management, and field observations available.","Aggregated supplyshed-level management data used as proxy.\nShort explanation recommended describing representativeness.","Regional or generalized management assumptions used.\nJustification recommended explaining data limitations and contextual relevance."],"db":"ISRIC - SoilGrids\nhttps://soilgrids.org/\nEuropean Soil Data Centre (ESDAC) - Soil Compaction Risk\nhttps://esdac.jrc.ec.europa.eu"},{"n":"Groundwater depletion","a":"Water","obj":"Assess the structural risk of groundwater depletion associated with agricultural irrigation practices, considering regional water availability and irrigation pressure.","s":["Groundwater depletion risk is low due to one or more of the following conditions:\n・No irrigation practices present\n・Irrigation does not rely on groundwater sources\n・Regional groundwater availability is high with low withdrawal pressure\n・Irrigation practices are legal and approved by the state\nAgricultural contribution to groundwater depletion is minimal.\nNote: In regions experiencing current drought conditions or where climate \nprojections indicate increasing water scarcity, this assessment should be \nreconsidered.","Groundwater depletion risk is present due to irrigation practices in regions with moderate groundwater stress.\nTypical characteristics may include:\n・Irrigation partially reliant on groundwater\n・Moderate regional water stress\n・Limited irrigation efficiency measures\n・Current or projected drought conditions increasing pressure on groundwater resources\nAgricultural withdrawals contribute to groundwater pressure but may be partially mitigated.","Groundwater depletion risk is significant due to intensive groundwater use in water-stressed regions.\nTypical characteristics may include:\n・Extensive irrigation relying on groundwater\n・High regional groundwater stress\n・Limited irrigation efficiency or water management practices\n・Current drought conditions or climate projections indicating severe and increasing water scarcity\nAgricultural withdrawals are likely contributing significantly to groundwater depletion."],"ev":["Farm-level irrigation data and groundwater sources documented.","Aggregated supplyshed irrigation data combined with regional groundwater stress datasets.\nShort explanation recommended describing representativeness.","Regional or global groundwater stress datasets used as proxy.\nJustification recommended explaining data limitations and contextual relevance."],"db":"WRI Aqueduct Water Risk Atlas\nhttps://www.wri.org/aqueduct\nGlobal Groundwater Information System (IGRAC)\nhttps://www.un-igrac.org\nFAO Aquastat\nhttps://www.fao.org/aquastat"},{"n":"Surface water depletion","a":"Water","obj":"Assess the structural risk of surface water depletion associated with agricultural irrigation practices, considering regional water availability and irrigation pressure on rivers, lakes, and reservoirs.","s":["Surface water depletion risk is low due to one or more of the following conditions:\n・No irrigation practices present\n・Irrigation does not rely on surface water sources\n・Regional surface water availability is high with low withdrawal pressure\n・Irrigation practices are legal and approved by the state\nAgricultural contribution to surface water depletion is minimal.\nNote: In regions experiencing current drought conditions or where climate \nprojections indicate increasing water stress, this assessment should be \nreconsidered.","Surface water depletion risk is present due to irrigation practices in regions with moderate water stress.\nTypical characteristics may include:\n・Irrigation partially reliant on surface water\n・Moderate regional water stress\n・Limited irrigation efficiency measures\n・Current or projected drought conditions reducing river flows or reservoir levels\nAgricultural withdrawals contribute to surface water pressure but may be partially mitigated.","Surface water depletion risk is significant due to intensive irrigation relying on surface water in water-stressed regions.\nTypical characteristics may include:\n・Extensive irrigation relying on rivers, lakes, or reservoirs\n・High regional water stress\n・Limited irrigation efficiency or water management practices\n・Current drought conditions or climate projections indicating severe and increasing reduction in surface water availability\nAgricultural withdrawals are likely contributing significantly to surface water depletion."],"ev":["Farm-level irrigation data and water source documentation available.","Aggregated supplyshed irrigation data combined with regional water stress datasets.\nShort explanation recommended describing representativeness.","Regional or global water stress datasets used as proxy.\nJustification recommended explaining data limitations and contextual relevance."],"db":"WRI Aqueduct Water Risk Atlas\nhttps://www.wri.org/aqueduct\nGlobal Surface Water Explorer (JRC / Copernicus)\nhttps://global-surface-water.appspot.com\nHydroSHEDS\nhttps://www.hydrosheds.org/\nFAO Aquastat\nhttps://www.fao.org/aquastat"},{"n":"Crop diversity loss","a":"Biodiversity","obj":"Assess structural crop concentration risk at farm level and its potential implications for agroecosystem resilience, ecological function and production stability.","s":["≥5 crop species (annual rotation) OR ≥2 cultivated crop species (perennial systems).\nNo single crop exceeds indicatively 60% of productive area.\nStructural diversification present where relevant.","3–4 crop species (annual systems) OR single dominant perennial crop with partial diversification.\nMain crop occupies indicatively 60–80% of productive area.","1–2 crop species (annual systems) OR single perennial crop without diversification.\nMain crop exceeds indicatively 80% of productive area."],"ev":["Farm-level documented crop plan or perennial system description covering minimum 3 years (where applicable).","Aggregated supplyshed-level data or verified cooperative records.\nShort explanation recommended describing representativeness.","Public regional statistics or modeled proxy data.\nJustification recommended explaining data limitations and contextual relevance."],"db":"FAOSTAT - Crops and Land Use Data\nhttps://www.fao.org/faostat/\nEarthStat - Global Cropland Data\nhttp://www.earthstat.org/\nESA WorldCover / Copernicus Land Cover\nhttps://worldcover2021.esa.int/\nMapSPAM\nhttps://www.mapspam.info/\nGlobal Agriculture Monitoring (GEOGLAM)\nhttps://cropmonitor.org/"},{"n":"Habitat loss","a":"Biodiversity","obj":"Assess the risk of recent habitat loss associated with agricultural land conversion and evaluate whether natural or semi-natural habitats are retained within agricultural landscapes.","s":["No evidence of recent conversion of natural or semi-natural habitats to agricultural land within the past 10–20 years.\nNatural or semi-natural habitat elements are present within the agricultural landscape or farm boundary.\nAgricultural production does not appear to contribute to habitat loss or are even converted to natural habitats.","Limited or small-scale habitat conversion may have occurred within the past 10–20 years, or evidence of land-use change is uncertain.\nNatural or semi-natural habitat elements within farms are limited or unevenly distributed.\nAgricultural production may contribute to moderate habitat loss risk depending on landscape context.","Evidence of recent conversion of natural or semi-natural habitats to agricultural land within the past 10–20 years.\nAgricultural landscapes contain few or no retained natural habitat elements.\nAgricultural expansion is likely contributing significantly to habitat loss."],"ev":["Farm-level land-use change evidence available (maps, satellite imagery, documented land-use history).","Regional or landscape-level land-use datasets combined with farm-level information on habitat presence.","Global or national land-use change datasets used as proxy, with documented justification of relevance."],"db":"Global Forest Watch\nhttps://www.globalforestwatch.org\nESA WorldCover / Copernicus Land Cover\nhttps://worldcover2021.esa.int/\nWWF Biodiversity Risk Filter\nhttps://riskfilter.org"},{"n":"Pesticide leaching","a":"Water, soil","obj":"Assess the structural risk of pesticide transfer to water bodies through leaching or runoff, considering pesticide management practices and environmental vulnerability.","s":["Pesticide management practices are structured to minimize pesticide leaching risk.\nTypical characteristics may include:\n・Strong implementation of Integrated Pest Management strategies\n・Targeted and reduced pesticide use\n・Consideration of weather and soil conditions when applying pesticides\n・Mitigation practices reducing pesticide transfer to water bodies.\nRegulatory compliance alone is not sufficient to justify a low-risk score.\nLow-risk scoring should be reconsidered where environmental vulnerability is structurally high (e.g., light or sandy soils, shallow water tables, proximity to sensitive surface water or groundwater bodies), even where management practices are otherwise strong.","Pesticide management practices are partially implemented but may not systematically minimize leaching risk.\nTypical characteristics may include:\n・Regular pesticide use with limited mitigation practices\n・Partial implementation of Integrated Pest Management\n・Limited consideration of environmental conditions during application.\nPesticide leaching risk may be present depending on environmental context.","Pesticide management practices are likely to increase pesticide leaching risk.\nTypical characteristics may include:\n・Intensive reliance on pesticide applications\n・Limited or no implementation of Integrated Pest Management strategies\n・Little consideration of environmental vulnerability or mitigation practices.\nPesticide transfer to water bodies is likely under current management practices.\nHigh-risk scoring may be partially mitigated where environmental vulnerability is structurally low (e.g., heavy clay soils with low permeability, no nearby water bodies), provided management practices are not systematically inadequate."],"ev":["Farm-level pesticide management practices documented.","Aggregated farm or supplyshed pesticide management data available.\nShort explanation recommended describing representativeness.","Global or national datasets, company-level policies or limited information on pesticide practices used as proxy."],"db":"FAOSTAT - Pesticide Use\nhttps://www.fao.org/faostat"},{"n":"Nutrient leaching","a":"Water, soil","obj":"Assess the structural risk of nutrient transfer to water bodies through leaching or runoff, based primarily on nutrient management practices and their efficiency.","s":["Nutrient management practices are structured to minimize nutrient losses.\nTypical characteristics may include:\n・Nutrient applications strictly aligned with crop demand\n・Structured nutrient management planning\n・Practices improving nutrient use efficiency\n・Use of cover crops or soil cover reducing nutrient losses\n・Well-managed manure or slurry applications.\nNutrient leaching risk is likely limited under current management practices.","Nutrient management practices are partially implemented but may not systematically minimize nutrient losses.\nTypical characteristics may include:\n・Regular fertilizer or manure applications with limited adjustment to crop demand\n・Partial implementation of nutrient management practices\n・Limited mitigation practices reducing nutrient losses.\nNutrient leaching risk may be present depending on environmental conditions.","Nutrient management practices are likely to increase nutrient leaching risk.\nTypical characteristics may include:\n・Frequent or poorly timed nutrient applications\n・Limited consideration of crop nutrient demand\n・Inadequate management of manure or slurry\n・Absence of mitigation practices reducing nutrient losses.\nNutrient transfer to water bodies is likely under current management practices."],"ev":["Farm-level nutrient management data or fertilization plans available.","Aggregated farm or supplyshed-level nutrient management information available.\nShort explanation recommended describing representativeness.","Global or national datasets, company-level policies or limited information on nutrient management practices used as proxy."],"db":"FAOSTAT - Fertilizer Use\nhttps://www.fao.org/faostat\nWWF Water Risk Filter\nhttps://riskfilter.org"},{"n":"Agricultural air pollution","a":"Climate","obj":"Assess the risk of local air pollution associated with agricultural practices at farm level, focusing on combustion-related and manure storage and management activities.","s":["Residue burning and open-field combustion are absent or legally prohibited and effectively enforced.\nTypical characteristics may include:\n・No burning practices including : \n- straw and stubble (annual crops),\n- trees and stumps (perennials crops),\n- landscape maintenace (ditch cleaning, burning of hedges pruning residues) \n・Mechanical residue incorporation or alternative residue management\n・Compliance with regional air quality regulations\nFor farms with livestock:\n・Manure storage and application practices are managed to minimise local air emissions (e.g. covered storage, low-emission spreading techniques such as slurry injection, rapid incorporation after field application)\nRisk of local air pollution from agricultural combustion and livestock activities (if applicable) is low.","Residue burning occurs occasionally or under specific conditions.\nTypical characteristics may include:\n・Burning practices declining but not fully eliminated (often, burning for landscape maintenance and field margins tends to be the last to be phased out).\n・Limited seasonal burning\n・Partial regulatory oversight\nFor farms with livestock:\n・Manure storage and application practices partially mitigate local air emissions; some measures in place (e.g. partial confinement, basic storage covers) but not systematically implemented across all operations.\nRisk of localized air pollution from agricultural combustion and livestock activities (if applicable) is present but not systemic.","Residue burning or open-field combustion is frequent and structurally embedded in management practices.\nTypical characteristics may include:\n・Regular burning of crops residues or prunings residues from landscape maintenance. \n・Limited enforcement of regulation\n・Large-scale burning events\nFor farms with livestock:\n・Manure storage and application are not managed to limit local air emissions (e.g. open-air storage or uncovered pits without emission-reduction measures), resulting in elevated ammonia and odour impacts.\nRisk of significant local air pollution from agricultural combustion and livestock activities (if applicable) is high."],"ev":["Farm-level documentation of burning practices available.","Aggregated supplyshed-level data or regional practice data used as proxy.\nShort explanation recommended describing representativeness.","Regional regulatory context or generalized assumptions used.\nJustification recommended explaining data limitations and contextual relevance."],"db":"EDGAR - Emissions Database for Global Atmospheric Research\nhttps://edgar.jrc.ec.europa.eu\nGlobal Fire Emissions Database (GFED)\nhttps://www.globalfiredata.org"},{"n":"Agricultural GHG assessment and mitigation","a":"Climate","obj":"Assess whether agricultural supply chains measure and actively manage greenhouse gas emissions associated with agricultural production.","s":["A structured agricultural GHG accounting program is implemented and mitigation actions are actively deployed within the implementation group and/or reduction targets have been met.\nTypical characteristics may include:\n・Regular monitoring of agricultural emissions\n・Use of recognized carbon accounting methodologies\n・Implementation of practices reducing emissions (e.g. improved nutrient management, reduced tillage, improved efficiency).\nAgricultural emissions are actively measured and managed.","An agricultural GHG accounting program is implemented within the implementation group but mitigation actions are not yet systematically deployed and/or initial reduction targets have not been met.\nTypical characteristics may include:\n・Carbon footprint assessment of agricultural production\n・Monitoring of emissions within the supply chain\n・Limited implementation of emission reduction measures.\nAgricultural emissions are measured but mitigation actions remain limited.","No agricultural GHG accounting program is implemented within the implementation group.\nTypical characteristics may include:\n・Absence of carbon footprint assessment of agricultural production\n・Lack of monitoring of agricultural emissions.\nAgricultural emissions are not measured or managed."],"ev":["Farm-level greenhouse gas assessments available.","Supplyshed-level carbon footprint assessment available.","Corporate-level information on agricultural emissions programs used as proxy."],"db":"/"}];
+const LINKS={"Annual arable":["11110001","11011001","11011001","10111101","11111101","11111100","11111101","10011001","10011100","11011001","00011001","11011101","00000000","00000000","11111001","00000000"],"Annual Horticultural":["11110001","11011001","11011001","10111101","11111101","11111100","11111101","10011001","10011100","11011001","00011001","11011101","00000000","00000000","11111001","00000000"],"Semi Perennial and Perennial - forage/energy":["11110001","11011001","11011001","10111101","11111101","11111100","11111101","10011001","10011100","11011001","00011001","11011101","00000000","00000000","11111001","00000000"],"Semi Perennial and Perennial - trees":["11110001","11011001","11011001","10111101","11111101","11111100","11111101","10011001","10011100","11011001","00011001","11011101","00000000","00000000","11111001","00000000"],"Livestock Grazed":["11110001","11011001","11011011","10111101","11111111","11111100","11111101","10011001","10011100","11011001","00011011","11011111","11111010","11001111","11111001","11011011"],"Livestock Housed":["00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","11111010","11001111","00000000","11011011"],"Mixed System":["11110001","11011001","11011011","10111101","11111111","11111100","11111101","10011001","10011100","11011001","00011011","11011111","11111010","11001111","11111001","11011011"]};
+const SYS=Object.keys(LINKS);
+const AREA=[['s','Soil'],['w','Water'],['b','Biodiversity'],['c','Climate']];
+const OUT=[
+{n:'Increased soil health and fertility',sh:'Soil health',a:'swbc'},
+{n:'Increased nutrient use efficiency',sh:'Nutrient use efficiency',a:'swbc'},
+{n:'Optimised crop protection',sh:'Crop protection',a:'swbc'},
+{n:'Enhanced water resource stewardship',sh:'Water stewardship',a:'w'},
+{n:'Enhanced farmland ecological integrity',sh:'Ecological integrity',a:'b'},
+{n:'Increased cultivated crop and pasture diversity',sh:'Crop diversity',a:'sb'},
+{n:'Improved on-farm nutrient cycling from livestock production',sh:'Livestock nutrient cycling',a:'wbc'},
+{n:'Reduced greenhouse gas emissions',sh:'GHG emissions',a:'c'}];
+// criteria x outcome causal weights, from RT Assessment Tool v2.0 (hidden 'Enum' sheet)
+const W=[[2,0,0,0,1,0,0,0],[2,1,0,0,0,0,0,0],[2,1,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[1,0,0,2,0,0,0,0],[1,0,0,2,0,0,0,0],[0,0,1,0,1,2,0,0],[0,0,0,0,2,0,0,0],[1,0,2,2,0,1,0,0],[1,2,0,2,0,0,2,1],[0,0,0,0,0,0,2,0],[0,0,0,0,0,0,0,2]];
+const PR=['Soil compaction management','Tillage and cultivation management','Integrated nutrient management','Integrated pest management','Cover and catch cropping','Mulch and living mulch','Diversified crop rotation','On-farm habitat protection and enhancement','Agroforestry and silvopasture','Hedgerows and green buffers','Riparian buffer zones','Integrated grazing management','On-farm manure management','Herd/flock management','Irrigation management','Livestock feed from sustainable sources'];
+// SAI expected effect per practice on each outcome (OQG v2.0 practice tables, sections 3.3-10.3)
+const STR=[['+++','++','++','+','','','','+'],['+++','~/+','−','++','++','','','+'],['+','+','','++','+','','++','++'],['+','','+','++','+','+','','+'],['++','+','+','+','+','+','+','+'],['++','+','+','++','+','+','','~'],['+','++','+','++','+','N/A','','+'],['++','','','+','++','','','++'],['+','~','~','+','+','+','','~'],['++','+','~','+','++','','','++'],['','','','++','+','','+','+'],['+','+','~','+','+','+','+','+'],['++','+','+','++','+','','+++','~'],['+','+','','~','+','++','+','+'],['++','++','+','++','+','','','++'],['+','+','','+','++','','+','+']];
+const THR0=[30,30,100,100,10,30,100,3,2,3,1,30,100,100,50,50];
+const THRU=['% of arable area','% of arable area','% of fields with a soil-test-based plan','% of fields with IPM records','% of arable area','% of arable area','100 = rotation of 4+ crops incl. a legume','% of farm area','% of farm area','% of farm area','% of farm area','% of grazed area','% of manure handled','% of herd','% of irrigated area','% of protein feed'];
+// indicators per outcome: name, metric used for entry, unit, direction (+1 higher is better, -1 lower is better, 0 range), scalability (OQG), default good level
+const IND=[
+[['Water infiltration','Infiltration rate (FAO field test)','cm/h',1,'not rated',null],['Soil organic carbon','Share of soil organic carbon (lab: LOI, Dumas or Walkley-Black)','% SOC',1,'High',null],['Soil structure and biology','Aggregate stability (slake test, wet sieving)','% stable aggregates',1,'Medium–high',null],['Soil cover','Share of farmland covered, by type, through the year','% of arable area covered over winter',1,'not rated',70],['Water holding capacity','% water retained (pressure plate, FAO in-situ, Keen box)','% water retained',1,'not rated',null],['Soil organic matter','% SOM by loss on ignition','% SOM',1,'not rated',null],['Soil chemical composition','Extractable P, K, Mg, Fe, Zn; soil pH','pH / mg per kg',0,'High',null]],
+[['N use efficiency','Soil N balance (input vs output)','N surplus, kg N/ha',-1,'High',50],['P use efficiency','Soil P balance (input vs output)','P surplus, kg P/ha',-1,'High',null],['K use efficiency','Soil K balance (input vs output)','K balance, kg K/ha',0,'High',null]],
+[['Integrated pest management adoption levels','IPM adoption score (records, TFI, toxicity-weighted rate, monitoring, resistant varieties, non-chemical control)','IPM score, 0–100',1,'High',80],['Environmental impact quotient','Field EIQ per area (EIQ Field Use Calculator)','Field EIQ per ha',-1,'Medium',null]],
+[['Crop production water use','Volume of irrigation water per unit of output','m³ per tonne',-1,'High',null],['Water quality','Nitrate and phosphorus run-off and levels','nitrate, mg/L',-1,'Limited–medium',null],['Total water use by source','Share of freshwater vs recycled water','% recycled water',1,'not rated',null]],
+[['Supported on-farm habitat and biodiversity','Share of farmland in semi-natural or high-biodiversity elements','% of farm area',1,'Medium–high',5],['Landscape connectivity','Integral Index of Connectivity / Equivalent Connected Area (GIS)','index',1,'Limited',null]],
+[['Cultivated crop species and pasture diversity','Number of crop species cultivated (rotation and intercropping)','number of crop species',1,'High',5]],
+[['Ammonia emissions','NH₃ emissions per area (usually modelled)','kg NH₃ per ha',-1,'not rated',null],['N and P management from manure','On-farm N balance per area','N surplus, kg N/ha',-1,'Medium–high',null]],
+[['CO₂ equivalent footprint','Total CO₂e per unit of produce (also per ha)','kg CO₂e per tonne',-1,'High',300],['Footprint from feed production','Share of protein from own farm or local region','% of protein',1,'High',null]]];
+const OQGP=['19–27','28–31','32–35','36–40','41–45','46–48','49–51','52–56'];
+const APS=[['direct','Measure on every farm'],['sample','Representative sample of farms'],['model','Model from a few pilot farms'],['reg','Government / regulatory data'],['regional','Regional averages (baseline only)']];
+const FRQ=['Every year','Every 2 years','Every 3 years','Every 3–5 years'];
+const LV=['Not qualified yet','On-boarding','Engaging','Advancing','Leading'];
+const ICONS={
+flag:'<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
+people:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M14 20c.3-2.7 1.6-4.5 3.5-4.5S21 17 21 20"/>',
+group:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+db:'<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+link:'<rect x="2" y="9" width="7" height="6" rx="1.5"/><rect x="15" y="9" width="7" height="6" rx="1.5"/><path d="M9 12h6"/>',
+gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><path d="M4 17h16"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+ruler:'<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',
+sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/>',
+flask:'<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/>',
+bars:'<path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/><path d="M13 4h8" stroke-dasharray="2 2"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8 12h8M8 16h5"/>',
+play:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
+check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 12l3.5 3.5L17 9"/>',
+chart:'<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/>',
+cycle:'<path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M4 12A8 8 0 0 1 18 6.7"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',
+stamp:'<path d="M9 3h6v6l3 3v3H6v-3l3-3z"/><path d="M4 19h16v2H4z"/>',
+scale:'<path d="M12 3v18M5 21h14M4 7h16"/><path d="M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.6-.9-1.7-1.5-3-1.5-1.9 0-3.3 1.1-3.3 2.6 0 3.4 6.6 1.8 6.6 5 0 1.5-1.5 2.6-3.3 2.6-1.4 0-2.6-.6-3.2-1.6M12 5v2M12 17v2"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+const PH=['Set up','Choose','Baseline and plan','Monitor years 1–3','Verify','Farmer bonus'];
+const STEPS=[
+{id:'s1',ph:0,ic:'flag',t:'Define the programme',d:'Write down country, production system, number of farms and the SAI level you aim for.',
+ body:'Before anything else, agree the scope: which farms, which crops, which country, and which SAI level you want to be able to claim (Engaging, Advancing or Leading). Also decide roughly when the first audit should happen.',
+ why:'Every later choice depends on this. The production system decides which practices SAI\'s tool suggests, and the target level decides how many outcomes and practices you need.',
+ req:['A clear purpose and scope for using RT [FIG p.12–13]','The Assessment Tool asks for group name, coordinator, RT Manager, production system, number of farms, country and crops [Assessment Tool, Implementation Group sheet]','Engaging needs 2 outcomes and 2 practices; Leading needs 4 outcomes covering all 4 impact areas and 4 practices [FIG p.8]'],
+ src:'FIG p.8, 12–13 · Assessment Tool v2.0, Implementation Group sheet'},
+{id:'s2',ph:0,ic:'people',t:'Appoint the people',d:'Your company coordinates, one named person runs it, agronomists work with farmers.',
+ body:'There are three roles. The Implementation Group Coordinator (your company) owns the programme, the farm agreements and the audit. The RT Manager is a named person who runs it day to day. Subject Matter Experts (your agronomists) help farmers and score risks with them.',
+ why:'The auditor needs to see who is responsible for each part. Without a named RT Manager there is no one accountable for the plan and the data.',
+ req:['IG Coordinator identified [FIG p.16]','A named RT Manager with defined responsibilities [FIG p.17–18]','Subject Matter Experts with the right skills [FIG p.17–18]'],src:'FIG p.16–18'},
+{id:'s3',ph:0,ic:'group',t:'Form the group and sign farm agreements',d:'Put the farms in one Implementation Group; each farm signs an agreement with four commitments.',
+ body:'An Implementation Group is a set of farms that are verified together, so only a sample of farms is audited. Rules: all farms in one country, no more than 5,000 farms, similar production systems. Every farm signs an agreement.',
+ why:'The group is what gets verified and what makes claims. The agreement is how you prove each farm accepted the plan, the data sharing and the audit.',
+ req:['All farms in the same country [FIG p.20]','No more than 5,000 farms [FIG p.20]','Similar production systems [FIG p.20]','Each farm agrees to: engage with the CIP and the practices; take part in outcome measurement; share baseline and progress data; take part in an audit if sampled [FIG p.19]','Sub-groups only if farms differ a lot; each sub-group needs its own context analysis and CIP [FIG p.21]','Only a sample of farms is audited in a group [FIG p.15]'],src:'FIG p.15, 19–21'},
+{id:'s4',ph:0,ic:'shield',t:'Choose your due-diligence route',d:'Show that human-rights and environmental risks are handled on the farms.',
+ body:'Pick one route. A: farms hold FSA Bronze or an equivalent scheme (preferred). B: your own due-diligence process in line with OECD guidance. C: contract clauses with your expectations, which SAI does not accept for countries it rates high risk. Each farm also signs a participant declaration.',
+ why:'RT is about environmental outcomes, but SAI will not verify a group without basic social and environmental safeguards.',
+ req:['One route chosen and evidenced [FIG p.22]','Participant declaration [FIG p.23]','SAI rates Hungary, Romania and Bulgaria "medium" risk, so route C is allowed there [FIG p.68]'],src:'FIG p.22–23, 68'},
+{id:'s5',ph:0,ic:'db',t:'Set up the farm database',d:'One record per farm. A spreadsheet is enough to start.',
+ body:'SAI calls this the Farm Information System (FIS). For every farm it holds: farm ID, GPS location, date joined, raw materials, which CIP the farm follows, practices selected and implemented, practice baseline and threshold, and practice progress.',
+ why:'The auditor starts from the FIS and then visits a sample of farms to check it matches reality. It is also where the farmer bonus data comes from.',
+ req:['FIS with the required fields for every farm [FIG p.23–24]','On farm, the auditor checks only farmer engagement and practices [FIG p.24]','You may use sampling to understand practices across farms, but must trust each farm\'s data [FIG p.23]'],src:'FIG p.23–24'},
+{id:'s6',ph:1,ic:'link',t:'Understand the chain',d:'Five words: impact area → outcome → indicator → metric. Practices move the outcomes.',
+ body:'An impact area is a big theme (soil, water, biodiversity, climate). An outcome is the improvement you want (for example healthier soil). An indicator is what you track (soil cover). A metric is the exact measure (% of arable area covered over winter). Practices are what farmers do (cover crops) to move the outcome. Everything goes into one plan, the CIP.',
+ why:'Every later step picks one link of this chain. If you know the chain, you know what to track and why.',
+ req:['4 impact areas, 8 outcomes [OQG p.6–7]','At least one indicator per outcome, each with a metric [FIG p.29]','16 practice categories linked to outcomes [FIG p.35–36]','The CIP holds outcomes, indicators, baselines, targets, practices and milestones [CIG p.6]'],src:'OQG p.6–7 · FIG p.29, 35–36 · CIG p.6'},
+{id:'s7',ph:1,ic:'gauge',t:'Score the 12 risks with farmers',d:'Give each risk 1 (low), 2 (medium) or 3 (high). Tap ⓘ on a risk for SAI\'s scoring guide.',
+ body:'This is the context analysis. Look at the whole farm, not one crop. A score combines exposure (slope, sandy soil, irrigation) with how well current management reduces it. Write a short reason for each score. Use 0 only if a risk does not apply.',
+ why:'These scores decide which outcomes SAI\'s tool recommends. They also become audit evidence.',
+ req:['All 12 criteria scored 1–3, or 0 if not applicable [Assessment Tool, Context Analysis sheet]','Each score justified with evidence from at least two of: farmer engagement, farm data, external expert sources [FIG p.26]','Whole farm, dominant land use; a low score never offsets a high one elsewhere [CAG, General Guidance]','Evidence order: farm data, then supply-shed data, then public datasets [CAG, General Guidance]','Download and keep the tool\'s summary report [FIG p.25]','Review again before every re-verification [FIG p.25]'],src:'FIG p.25–26 · Context Analysis Guide v2.0 · Assessment Tool v2.0'},
+{id:'s8',ph:1,ic:'target',t:'Choose the outcomes',d:'Tick your priority outcomes from the ranked list.',
+ body:'SAI\'s tool multiplies each risk score by how strongly that risk is linked to each outcome (0, 1 or 2) and adds it up. Higher total = higher priority. Pick at least 2 outcomes in 2 impact areas, or 4 outcomes covering all 4 areas for Leading. Soil health should ideally always be included. You may swap in a lower-ranked outcome if you write down why.',
+ why:'The outcomes decide which indicators you measure and which practices you roll out.',
+ req:['At least 2 outcomes across 2 impact areas; at least 4 across all 4 areas for Leading [FIG p.27]','Soil health ideally always included [FIG p.27]','A lower-ranked outcome needs a written reason, shared with farmers and advisors [FIG p.27]','Keep the scoring and the recommended outcomes as evidence [FIG p.28]','Outcomes greyed out have no practices for your production system in SAI\'s tool'],src:'FIG p.27–28 · Assessment Tool v2.0, Outcomes sheet'},
+{id:'s9',ph:1,ic:'ruler',t:'Choose indicators and metrics',d:'For each outcome tick at least one indicator. Each comes with a metric.',
+ body:'An indicator says what you track; the metric says exactly how. SAI lists metrics as suggestions, rated for how easy they are to scale. Pick what you can really measure with your data and budget.',
+ why:'You can only show progress on what you measure. These are the numbers the farmer bonus test uses later.',
+ req:['At least 1 indicator per outcome; more is recommended [FIG p.29]','Every indicator needs a metric; SAI\'s metrics are suggestions and others are allowed [FIG p.29] [OQG p.6]','Consider your production system, landscape and the tools you can afford [FIG p.29]'],src:'FIG p.29 · OQG chapters 3–10'},
+{id:'s10',ph:1,ic:'sprout',t:'Choose the practices',d:'Tick the practice categories farms will use: at least 2, or 4 for Leading.',
+ body:'The list comes from SAI\'s tool for your production system. Next to each practice you see which of your outcomes it helps and how strongly (from SAI\'s guide). Every outcome needs at least one practice. You can offer a menu and let each farmer pick what fits.',
+ why:'Practices are what farmers actually do. Their number and their roll-out decide each farm\'s SAI level.',
+ req:['At least 2 practice categories (Engaging, Advancing) or 4 (Leading), even if one practice helps several outcomes [FIG p.35]','Practices must have a direct causal link to the outcome, usually picked with the Assessment Tool [FIG p.44]','Roll out relevant practices for every outcome in the CIP [FIG p.44]','A menu of practices is allowed [FIG p.35]','Other actions are fine if they match a category\'s definition [FIG p.36]'],src:'FIG p.35–36, 44 · Assessment Tool v2.0, Practices sheet · OQG practice tables'},
+{id:'s11',ph:2,ic:'flask',t:'Decide how each indicator is measured',d:'For each indicator, choose where the data comes from and how often.',
+ body:'This is the Outcome Quantification Approach (OQA): type and source of data, who checks it, how gaps are estimated, how often it is measured, tools and models, and how farmers are involved. Use the same method every time, or you must recalculate the baseline. Only indicators measured on every farm can be used for a farmer\'s own bonus test.',
+ why:'Comparable numbers are the only way to show change. The auditor checks the method, not the numbers.',
+ req:['An OQA for every indicator [FIG p.30–32]','Eight elements to cover [OQG p.9]','Five data principles: relevance, comparability, credibility, transparency, reliability [OQG p.9–11]','Five ways to get data: every farm, representative sample, pilot-farm model, regulatory data, regional averages [OQG p.12–17]','Regional averages can set a baseline but cannot track progress [OQG p.17]','A sample must be statistically justified (random, stratified or by farm type) [OQG p.13–14]','Measure yearly where possible, at least every 3 years; soil carbon every 3–5 years [FIG p.43] [OQG p.18]'],src:'FIG p.30–32, 43 · OQG p.8–18'},
+{id:'s12',ph:2,ic:'cal',t:'Set the baseline',d:'Pick the baseline year and measure the starting value of every indicator.',
+ body:'The baseline is the starting point for every indicator. The simplest choice is the first year of the programme. An earlier year is fine if you have records, but it may be at most 5 years old at the first audit. Different indicators and farms can use different years.',
+ why:'Without a baseline you cannot show change, and you cannot reach Engaging.',
+ req:['Simplest: the first year you implement RT [FIG p.33]','No more than 5 years old at the first audit [FIG p.33]','Different indicators and farms may use different years [FIG p.33]','Not every farm has to be measured, but every farm must be linked to a CIP with baselines [FIG p.33]','Record sampling, models and calculations; assess how representative the data is [FIG p.34]','The auditor does not check the data values [FIG p.34]','If data is shaky, treat the first year as "year zero" [CIG p.14]'],src:'FIG p.33–34 · CIG p.14'},
+{id:'s13',ph:2,ic:'bars',t:'Set practice thresholds',d:'Decide the minimum each practice must reach to count, and record what every farm already does.',
+ body:'A practice only counts when it reaches its threshold, for example 30% of arable area with reduced tillage. For practices a farm already uses, set the minimum increase that counts as progress. Record every farm\'s starting situation (the practice baseline).',
+ why:'Thresholds turn "doing a bit" into a clear yes or no for counting practices, which decides the farm\'s level and premium.',
+ req:['A justified minimum threshold per practice, shared with SAI [FIG p.36]','A practice baseline for every farm [FIG p.36]','For expanding existing practices, the CIP sets the minimum increase that counts [FIG p.45]','Mature practices (same fields 3 years, maintained, enough area) need not expand: 1 of 2 practices at Engaging/Advancing, 2 of 4 at Leading [FIG p.45]'],src:'FIG p.36, 45'},
+{id:'s14',ph:2,ic:'clip',t:'Build the plan (CIP) with farmers',d:'One plan with targets, practices, support, milestones and how you review it.',
+ body:'The Continuous Improvement Plan has four parts: 1 outcomes and targets; 2 practices and farmer support; 3 progress tracking; 4 how the plan is built, run and reviewed with farmers. Start in a spreadsheet. Give each farmer a one-page version.',
+ why:'Engaging requires a CIP. It is the document the auditor reads first and the one you review every year.',
+ req:['For each outcome: indicator, OQA, baseline, one SMART target per indicator [CIG p.6] [FIG p.38–39]','Practices, support activities, resources and yearly milestones [CIG p.6, 9] [FIG p.39]','A written process with farmers involved at every stage [FIG p.37] [CIG p.6]','Every farm is allocated to a CIP [CIG p.7]','The auditor checks that targets exist, not whether they are right [FIG p.39]','Targets: science-based first, then legislation, then expert judgement [FIG p.40]'],src:'FIG p.37–40 · CIG p.5–11, 14, 20'},
+{id:'s15',ph:2,ic:'play',t:'Start with the farmers',d:'Agree a one-page plan with each farmer and start the practices.',
+ body:'Give farmers the support in the plan: advice, training, equipment, payments. Record what each farm does in the farm database. Farmers keep the final say on their own farm.',
+ why:'After this step the group can already be verified at Engaging if it wants early claims.',
+ req:['Targeted support for farmers [FIG p.41]','Practices on each farm recorded in the FIS [FIG p.41]','Engaging can be verified once Step 8 is done; Advancing and Leading need Steps 9 and 10 too [FIG p.41]'],src:'FIG p.41'},
+{id:'s16',ph:3,ic:'check',t:'Every year: check the practices',d:'Check each farm\'s practices against thresholds, and the group against milestones.',
+ body:'Progress means more farms or more area using a practice, a new practice category, or a better practice within a category. Check it every year. If a drought or flood stopped the work, write it down with evidence.',
+ why:'Advancing and Leading need proof that practices were rolled out. Practices also change much faster than soil.',
+ req:['Roll-out = more farms or more area [FIG p.44]','New = a new category or a better practice within a category [FIG p.44]','Progress must happen within the life of the CIP; check yearly where possible [FIG p.45]','If milestones are missed, explain why and plan [FIG p.46]','Documented drought, flood or fire can waive the progress requirement for that period [FIG p.45–46]'],src:'FIG p.44–46'},
+{id:'s17',ph:3,ic:'chart',t:'Measure the indicators again',d:'Use the same method as the baseline and compare.',
+ body:'Measure each indicator again with exactly the same method and metric. Yearly where you can; at least every 3 years. SAI does not require the numbers to improve, only that you measure, learn and adjust.',
+ why:'"Outcomes measured over time" is a condition for Advancing and Leading. If one outcome has no new measurement, the level drops to Engaging.',
+ req:['Same OQA and metric as the baseline [FIG p.42, 44]','Recalculate the baseline if you change the metric or method [FIG p.43]','Yearly where possible, at least every 3 years [FIG p.43]','No requirement to show improvement [FIG p.44]'],src:'FIG p.42–44 · OQG p.18'},
+{id:'s18',ph:3,ic:'cycle',t:'Review the plan with farmers',d:'Once a year, look at the results together and adjust the plan.',
+ body:'Mark each item On track, Needs improvement or At risk. Ask farmers what worked and what did not. Change support, practices or targets where needed, and keep notes.',
+ why:'The auditor looks for proof that you used the monitoring results to review the plan.',
+ req:['Regular, formal review with farmer input [FIG p.47]','Evidence that monitoring was assessed and the CIP reviewed [FIG p.48]','Status: On track / Needs improvement / At risk [CIG p.10]','Annual or twice-yearly reviews [CIG p.20]'],src:'FIG p.47–48 · CIG p.10, 20'},
+{id:'s19',ph:4,ic:'list',t:'Pre-audit self-check',d:'This list fills itself from your answers. Fix anything red before the auditor comes.',
+ body:'The checklist below is built from the earlier steps. It shows the highest level your group can currently reach.',
+ why:'A failed audit costs time and money; a self-check costs an afternoon.',
+ req:['Self-assess against the requirements before the audit [FIG p.50–51]','Each farm\'s level is calculated from the FIS [FIG p.51]'],src:'FIG p.50–51'},
+{id:'s20',ph:4,ic:'stamp',t:'The SAI audit',d:'An approved auditor checks your system and a sample of farms, then issues a Letter of Attestation.',
+ body:'Part 1 checks your management system at the office: plan, data, methods, farm database. Part 2 visits or calls a sample of farms to see that practices really happen. You then get a Letter of Attestation (LoA) with the share of farms at each level.',
+ why:'Only the LoA lets you claim a level and is the trigger for paying the year-3 bonus.',
+ req:['Two parts: management-system audit and farm audits on a sample [FIG p.49]','On farm, only engagement and practices are checked [FIG p.24]','Critical findings stop the audit; major ones fixed before the LoA; minor ones before mid-cycle [FIG p.55]','LoA valid 18 months, then a desk-based mid-cycle audit 12–18 months after [FIG p.55–57]','A level can only be raised at a full audit [FIG p.57]','Engaging farms must move up within 3 years [FIG p.8]'],src:'FIG p.8, 24, 49–57'},
+{id:'s21',ph:4,ic:'scale',t:'Claims',d:'Claim verified tonnes business-to-business only, with mass balance.',
+ body:'Verified volumes are booked as credits per crop and per level. Credits run over 12-month periods; unused credits expire after 24 months. Processing losses need conversion factors. RT does not support on-pack claims.',
+ why:'Customers will ask what exactly is verified. The volume accounting is your proof.',
+ req:['Business-to-business claims only; not designed for on-pack claims [FIG p.9]','Volume Accounting System with credits per crop and level [FIG p.52–53]','Carry-over credits valid up to 24 months [FIG p.53]','Conversion factors where processing causes material losses [FIG p.53]'],src:'FIG p.9, 52–53'},
+{id:'s22',ph:5,ic:'coin',t:'Is this farmer eligible for the bonus?',d:'Enter one farmer\'s 3 years: practices and indicator values. The tool shows level, tests and money.',
+ body:'Two things decide the year-3 bonus. 1) The farm\'s SAI level, from how many practices meet their threshold and whether they progressed (or are mature). 2) The outcome tests: each indicator measured on the farm is compared, average of Years 2–3 against the baseline. If the baseline was already at a good level the farm only has to stay there; otherwise it has to improve by the set percentage. The money rules are your programme\'s choice, not SAI\'s: change them under "Bonus rules".',
+ why:'It turns three years of data into one clear answer you can explain to the farmer and defend internally.',
+ req:['Engaging: 2 practices, baselines, CIP; Advancing: also outcomes measured over time and practice progress; Leading: 4 outcomes in 4 areas, 4 practices with progress [FIG p.8, 35, 44–45]','Mature practices: up to 1 of 2 (Advancing) or 2 of 4 (Leading) [FIG p.45]','Missing measurement or practice progress for any one outcome means Engaging [FIG p.41–46]','SAI levels do not require indicators to improve [FIG p.44]; the outcome test is a programme rule','The level here is indicative; only the audit confirms it [Assessment Tool, Dashboard]'],src:'FIG p.8, 35, 41–46 · Assessment Tool v2.0, Dashboard · programme rules'}];
+const IDX=Object.fromEntries(STEPS.map((s,i)=>[s.id,i]));
+// ---------- state ----------
+const LKEY='rt-navigator-local-v2',DKEY='rt-navigator-draft-v2',OKEY='rt-navigator-owner-v2';
+const SHARED=['prog','chk','dd','done','sc','sel','just','ind','oqa','pr','thr','minInc','baseYear','cip','mon','rev','rules','good'];
+const D=()=>({ui:{ph:0,open:'s1'},
+ prog:{name:'Hungary arable group',country:'Hungary',sys:'Annual arable',farms:50,target:'Leading',audit:2030},
+ chk:{c1:true,c2:true,c3:true,g1:true,g2:true,g3:true,f1:true},dd:'A',done:{},
+ sc:[2,2,1,3,2,1,2,2,2,3,1,3],sel:{0:true,3:true,1:true,7:true},just:{},
+ ind:{'0-3':true,'0-1':true,'1-0':true,'3-1':true,'7-0':true},
+ oqa:{'0-1':{ap:'sample',fr:'Every 3–5 years'},'3-1':{ap:'sample',fr:'Every year'}},
+ pr:{0:true,1:true,2:true,4:true},thr:{},minInc:10,baseYear:2027,
+ cip:{t:true,m:true,s:true,p:true},mon:{},rev:{0:true,1:true,2:true},
+ rules:{data:2,prac:4,cap:4,lvE:0,lvA:5,lvL:10,out:2.5,imp:10,cmp:'avg',min:3},good:{},
+ farm:null});
+const BLANK=()=>({ui:{ph:0,open:'s1'},prog:{name:'',country:'',sys:'Annual arable',farms:null,target:'Leading',audit:2030},chk:{},dd:'',done:{},sc:Array(12).fill(null),sel:{},just:{},ind:{},oqa:{},pr:{},thr:{},minInc:10,baseYear:2027,cip:{},mon:{},rev:{},rules:D().rules,good:{},farm:null});
+const ORIG=Object.fromEntries(STEPS.map(s=>[s.id,{t:s.t,d:s.d,body:s.body,why:s.why,req:[...s.req],src:s.src}]));
+let TXT={};
+const applyTxt=()=>STEPS.forEach(s=>Object.assign(s,ORIG[s.id],TXT[s.id]||{}));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let S=D();
+let PUB=null,PUBJ='',PUBST={st:'',msg:''},confirmDiscard=false;
+let OWN=ls.get(OKEY);
+const pick=o=>Object.fromEntries(SHARED.map(k=>[k,o[k]]));
+const sharedJ=()=>JSON.stringify({s:pick(S),t:TXT});
+const dirty=()=>sharedJ()!==PUBJ;
+const isOwner=()=>!!(OWN&&OWN.token);
+const save=()=>{ls.set(LKEY,{ui:S.ui,farm:S.farm});if(isOwner()){if(dirty())ls.set(DKEY,{base:PUB?PUB.publishedAt:null,s:pick(S),t:TXT});else ls.del(DKEY)}};
+function applyShared(src){if(!src||typeof src!=='object')return;const d=D();SHARED.forEach(k=>{const v=src[k];if(v===undefined)return;S[k]=(k==='prog'||k==='rules')?{...d[k],...v}:JSON.parse(JSON.stringify(v))})}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v===null||v===undefined)return null;const x=Number(v);return Number.isFinite(x)?x:null};
+const fmt=(x,d=2)=>x==null?'–':Number(x).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=x=>'€'+Number(x).toLocaleString('en-GB',{maximumFractionDigits:0});
+const eurha=x=>'€'+fmt(x,2)+'/ha';
+const dots=a=>`<span class="dots">${AREA.map(([k,n])=>`<i class="dot ${a.includes(k)?'d-'+k:'d-off'}" title="${n}"></i>`).join('')}</span>`;
+// ---------- derived ----------
+const sysL=()=>LINKS[S.prog.sys]||LINKS['Annual arable'];
+const link=(p,o)=>sysL()[p][o]==='1';
+const applicable=o=>PR.some((_,p)=>link(p,o));
+const score=o=>S.sc.reduce((t,s,c)=>t+(s||0)*W[c][o],0);
+const ranked=()=>OUT.map((_,o)=>o).sort((a,b)=>(applicable(b)-applicable(a))||(score(b)-score(a)));
+const selO=()=>OUT.map((_,o)=>o).filter(o=>S.sel[o]&&applicable(o));
+const areasOf=os=>new Set(os.flatMap(o=>[...OUT[o].a]));
+const need=()=>S.prog.target==='Leading'?4:2;
+const altO=()=>{const os=selO();const top=ranked().filter(applicable).slice(0,os.length);return os.filter(o=>!top.includes(o))};
+const outOK=lv=>{const os=selO(),ar=areasOf(os);const k=lv==='L'?4:2;return os.length>=k&&ar.size>=k&&altO().every(o=>(S.just[o]||'').trim().length>3)};
+const selI=()=>selO().flatMap(o=>IND[o].map((_,i)=>o+'-'+i).filter(k=>S.ind[k]));
+const indOf=k=>{const [o,i]=k.split('-').map(Number);return {o,i,d:IND[o][i]}};
+const oqa=k=>S.oqa[k]||{ap:'direct',fr:'Every year'};
+const farmLevelInd=k=>oqa(k).ap==='direct';
+const selP=()=>PR.map((_,p)=>p).filter(p=>S.pr[p]&&OUT.some((_,o)=>link(p,o)));
+const thr=p=>S.thr[p]!=null?S.thr[p]:THR0[p];
+const uncovered=()=>selO().filter(o=>!selP().some(p=>link(p,o)));
+const cipItems=()=>[
+ ['Outcomes chosen and justified',outOK('E')],
+ ['At least one indicator and metric per outcome',selO().length>0&&selO().every(o=>IND[o].some((_,i)=>S.ind[o+'-'+i]))],
+ ['Measurement method (OQA) for every indicator',selI().length>0],
+ ['Baseline year set and not older than 5 years at first audit',(S.prog.audit-S.baseYear)<=5&&S.baseYear>0],
+ ['Practices selected with a link to every outcome',selP().length>=2&&uncovered().length===0],
+ ['Practice thresholds set',selP().every(p=>thr(p)>0)],
+ ['One SMART target per indicator',!!S.cip.t],['Yearly practice milestones (Y1–Y3)',!!S.cip.m],['Support activities and resources for farmers',!!S.cip.s],['Written process with farmers involved at every stage',!!S.cip.p]];
+const cipOK=()=>cipItems().every(x=>x[1]);
+const monitored=o=>IND[o].some((_,i)=>{const k=o+'-'+i;return S.ind[k]&&(S.mon[k]||[]).some(Boolean)});
+const reviewed=()=>[0,1,2].some(y=>S.rev[y]);
+const groupLv=()=>{
+ const ctx=S.sc.every(v=>v!==null&&v!==undefined);
+ let lv=0;
+ if(ctx&&outOK('E'))lv=1;
+ if(lv===1&&cipOK())lv=2;
+ if(lv===2&&selO().every(monitored)&&reviewed())lv=3;
+ if(lv===3&&outOK('L')&&selP().length>=4&&uncovered().length===0)lv=4;
+ return lv};
+// ---------- farmer ----------
+const PRESET={
+ A:{name:'Farmer A – conventional start',ha:600,stay:true,data:[1,1,1],waive:false,loa:false,
+  pa:{1:[0,0,30,45],2:[0,100,100,100],4:[0,0,12,20],0:[0,0,30,35],3:[0,100,100,100],6:[100,100,100,100]},mat:{},bet:{},
+  iv:{'0-3':[35,41,52,60],'1-0':[70,66,58,52],'7-0':[380,370,345,331],'2-0':[40,60,70,74],'4-0':[1,1,2,3],'5-0':[4,4,5,5],'0-1':[1.6,null,null,1.65]}},
+ B:{name:'Farmer B – slower start',ha:350,stay:true,data:[1,1,1],waive:false,loa:false,
+  pa:{2:[0,100,100,100],4:[0,10,15,20],1:[0,0,0,6],0:[0,0,0,0]},mat:{},bet:{},
+  iv:{'0-3':[30,35,44,50],'1-0':[80,77,70,68],'7-0':[400,398,390,380],'2-0':[35,38,44,46],'4-0':[0.5,0.5,0.5,0.5],'5-0':[3,3,3,3]}},
+ C:{name:'Farmer C – already regenerative',ha:1200,stay:true,data:[1,1,1],waive:false,loa:false,
+  pa:{1:[80,80,80,80],4:[35,35,35,35],2:[100,100,100,100],0:[0,0,30,40],9:[1,2.5,3,4],6:[100,100,100,100]},mat:{1:true,4:true},bet:{2:true},
+  iv:{'0-3':[82,83,84,84],'1-0':[45,44,42,40],'7-0':[300,296,290,286],'2-0':[82,83,84,85],'4-0':[3,3.5,4,4.5],'5-0':[5,5,5,5]}},
+ X:{name:'New farmer',ha:100,stay:true,data:[0,0,0],waive:false,loa:false,pa:{},mat:{},bet:{},iv:{}}};
+const cloneP=k=>JSON.parse(JSON.stringify(PRESET[k]));
+if(!S.farm)S.farm=cloneP('A');
+const F=()=>S.farm;
+const pv=(p)=>{const a=F().pa[p]||[0,0,0,0];return [0,1,2,3].map(i=>num(a[i])??0)};
+const prStat=p=>{
+ const v=pv(p),t=thr(p),m=num(S.minInc)??10;
+ const meets=v.map(x=>x>=t);
+ const isNew=v[0]<t&&meets[3];
+ const exp=v[0]>=t&&meets[3]&&(v[3]-v[0])>=m;
+ const bet=!!F().bet[p]&&meets[3];
+ const prog=isNew||exp||bet;
+ const mat=!prog&&!!F().mat[p]&&meets.every(Boolean);
+ return {v,t,meets,prog,mat,isNew,exp,bet,label:prog?(isNew?'New practice':exp?'Expanded':'Better practice'):mat?'Mature':meets[3]?'No progress':'Below threshold'}};
+const farmPracLv=()=>{
+ const ps=selP().map(p=>({p,...prStat(p)}));
+ const cnt=ps.filter(x=>x.meets[3]).length;
+ const waive=!!F().waive;
+ const P=ps.filter(x=>x.meets[3]&&(x.prog||(waive&&!x.mat))).length;
+ const M=ps.filter(x=>x.mat).length;
+ const can=(k,m)=>P+Math.min(M,m)>=k&&cnt>=k;
+ return {ps,cnt,P,M,lv:can(4,2)?4:can(2,1)?3:cnt>=2?2:1}};
+const testInd=k=>{
+ const {d}=indOf(k);const dir=d[3];const a=F().iv[k]||[];
+ const b=num(a[0]),y=[num(a[1]),num(a[2]),num(a[3])];
+ const good=num((S.good||{})[k]??d[5]);
+ if(!farmLevelInd(k))return {st:'grp',txt:'Measured on a sample – not used for one farmer'};
+ if(dir===0)return {st:'na',txt:'Range indicator – monitor only'};
+ const r=S.rules;
+ const cmp=r.cmp==='y3'?y[2]:(y[1]!=null&&y[2]!=null?(y[1]+y[2])/2:(y[2]??y[1]));
+ if(b==null||cmp==null)return {st:'miss',txt:'Data missing'};
+ const better=(x,ref)=>dir>0?x>=ref:x<=ref;
+ const imp=(num(r.imp)??10)/100;
+ const chg=b!==0?((cmp-b)/Math.abs(b))*100*dir:0;
+ if(good!=null&&better(b,good)){const ok=better(cmp,good);return {st:ok?'ok':'no',cmp,chg,txt:(ok?'Stayed at good level':'Fell below good level')+` (${fmt(cmp,1)} vs ${fmt(good,1)})`}}
+ const target=dir>0?b*(1+imp):b*(1-imp);
+ const ok=better(cmp,target)||(good!=null&&better(cmp,good));
+ return {st:ok?'ok':'no',cmp,chg,txt:`${chg>=0?'Improved':'Worse'} ${fmt(Math.abs(chg),0)}% (needs ${fmt(imp*100,0)}%)`}};
+const outTests=()=>selO().map(o=>{
+ const ks=IND[o].map((_,i)=>o+'-'+i).filter(k=>S.ind[k]);
+ const ts=ks.map(k=>({k,...testInd(k)}));
+ const used=ts.filter(t=>t.st==='ok'||t.st==='no'||t.st==='miss');
+ const st=used.length===0?'none':used.every(t=>t.st==='ok')?'ok':'no';
+ return {o,ts,st}});
+const farmCalc=()=>{
+ const f=F(),r=S.rules,ha=num(f.ha)??0;
+ const g=groupLv(),fp=farmPracLv();
+ const level=Math.min(g,fp.lv);
+ const years=[1,2,3].map(y=>{const c=Math.min(num(r.cap)??4,selP().filter(p=>prStat(p).meets[y]).length);const d=f.data[y-1]?(num(r.data)??0):0;const pr=c*(num(r.prac)??0);return {c,d,pr,ha:d+pr,tot:(d+pr)*ha}});
+ const ot=outTests();const tested=ot.filter(x=>x.st!=='none');const passed=ot.filter(x=>x.st==='ok').length;
+ const lvPart=level>=4?num(r.lvL)??0:level>=3?num(r.lvA)??0:level>=2?num(r.lvE)??0:0;
+ const outPart=passed*(num(r.out)??0);
+ const reasons=[['Stayed in the programme all 3 years',!!f.stay],['Complete data in all 3 years',f.data.every(Boolean)],[`SAI level at least ${LV[num(r.min)??3]} (this farm: ${LV[level]})`,level>=(num(r.min)??3)]];
+ const elig=reasons.every(x=>x[1]);
+ const bha=elig?lvPart+outPart:0;
+ return {g,fp,level,years,ot,tested,passed,lvPart,outPart,reasons,elig,bha,b:bha*ha,ha,total:years.reduce((t,y)=>t+y.tot,0)+bha*ha}};
+// ---------- status ----------
+const status=id=>{
+ const p=S.prog;
+ switch(id){
+ case 's1':return p.name&&p.country&&p.sys&&num(p.farms)>0?'done':'todo';
+ case 's2':return S.chk.c1&&S.chk.c2&&S.chk.c3?'done':'todo';
+ case 's3':return num(p.farms)>5000?'warn':(S.chk.g1&&S.chk.g2&&S.chk.g3?'done':'todo');
+ case 's4':return S.dd?'done':'todo';
+ case 's5':return S.chk.f1?'done':'todo';
+ case 's7':return S.sc.every(v=>v!==null)?'done':'todo';
+ case 's8':return outOK(p.target==='Leading'?'L':'E')?'done':'warn';
+ case 's9':return selO().length&&selO().every(o=>IND[o].some((_,i)=>S.ind[o+'-'+i]))?'done':'warn';
+ case 's10':return selP().length>=need()&&uncovered().length===0?'done':'warn';
+ case 's11':return !selI().length?'todo':selI().some(k=>oqa(k).ap==='regional')?'warn':'done';
+ case 's12':return (p.audit-S.baseYear)<=5&&(p.audit-S.baseYear)>=0?'done':'warn';
+ case 's13':return selP().length&&selP().every(p2=>thr(p2)>0)&&num(S.minInc)>0?'done':'todo';
+ case 's14':return cipOK()?'done':'todo';
+ case 's17':return selO().length&&selO().every(monitored)?'done':'todo';
+ case 's18':return reviewed()?'done':'todo';
+ case 's19':return groupLv()>=(p.target==='Leading'?4:p.target==='Advancing'?3:2)?'done':'warn';
+ case 's22':return 'done';
+ default:return S.done[id]?'done':'todo';}};
+const pillTxt={done:'Done',todo:'To do',warn:'Check'};
+// ---------- widgets ----------
+const cb=(k,label,extra='')=>`<label class="chk"><input type="checkbox" data-k="${k}" ${get(k)?'checked':''}><span>${label}${extra}</span></label>`;
+function get(path){return path.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function set(path,val){const ks=path.split('.');let o=S;ks.slice(0,-1).forEach(k=>{if(o[k]==null||typeof o[k]!=='object')o[k]={};o=o[k]});o[ks[ks.length-1]]=val}
+const W_={
+s1(){const p=S.prog;return `<div class="grid2">
+<label class="f">Programme name<input type="text" data-k="prog.name" value="${esc(p.name)}"></label>
+<label class="f">Country<input type="text" data-k="prog.country" value="${esc(p.country)}"></label>
+<label class="f">Production system<select data-k="prog.sys">${SYS.map(s=>`<option ${s===p.sys?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
+<label class="f">Number of farms<input type="number" min="1" data-k="prog.farms" value="${esc(p.farms)}"></label>
+<label class="f">Target level<select data-k="prog.target">${['Engaging','Advancing','Leading'].map(s=>`<option ${s===p.target?'selected':''}>${s}</option>`).join('')}</select></label>
+<label class="f">Planned first audit (year)<input type="number" data-k="prog.audit" value="${esc(p.audit)}"></label></div>
+<p class="small" style="margin-top:10px">${p.target==='Leading'?'Leading needs 4 outcomes covering all 4 impact areas and 4 practices per farm.':'Engaging and Advancing need 2 outcomes in 2 impact areas and 2 practices per farm.'}</p>`},
+s2(){return cb('chk.c1','Our company is the Implementation Group Coordinator')+cb('chk.c2','A named RT Manager runs the programme')+cb('chk.c3','Agronomists named as Subject Matter Experts')},
+s3(){const f=num(S.prog.farms)??0;return `<div class="msg ${f<=5000?'ok':'bad'}">${f<=5000?'✓':'✗'} ${esc(f)} farms (maximum 5,000)</div>`+cb('chk.g1','All farms are in one country ('+esc(S.prog.country)+')')+cb('chk.g2','All farms have similar production systems')+cb('chk.g3','Every farm signed the agreement with the four commitments')},
+s4(){return [['A','A – FSA Bronze or equivalent (preferred)'],['B','B – Own due-diligence process (OECD)'],['C','C – Contract clauses (not for high-risk countries)']].map(([v,l])=>`<label class="chk"><input type="radio" name="dd" data-k="dd" value="${v}" ${S.dd===v?'checked':''}><span>${l}</span></label>`).join('')},
+s5(){return cb('chk.f1','Farm database set up with the required fields for every farm')},
+s6(){return `<div class="chain"><div><b>Impact area</b>Soil</div><div><b>Outcome</b>Increased soil health and fertility</div><div><b>Indicator</b>Soil cover</div><div><b>Metric</b>% of arable area covered over winter</div></div>
+<div class="chain act"><div><b>Practice</b>Cover and catch cropping</div><div><b>Threshold</b>at least 10% of arable area</div><div><b>Baseline</b>2027 value per farm</div><div><b>Target</b>SMART, e.g. 55% by 2030</div></div>
+<p class="small">Top row: what you measure. Bottom row: what farms do. Both sit in the Continuous Improvement Plan. Example values are illustrative.</p>`},
+s7(){return `<p class="ex">Example scores for a Hungarian arable group are filled in; change them to yours.</p>`+CRIT.map((c,i)=>`<div class="crit"><div class="cn"><button class="mini" data-act="crit" data-i="${i}" aria-label="Scoring guide for ${esc(c.n)}">i</button><span>${esc(c.n)} <span class="ca">${esc(c.a)}</span></span></div>
+<div class="seg" role="group" aria-label="${esc(c.n)} score">${[0,1,2,3].map(v=>`<button class="r${v}" data-act="score" data-i="${i}" data-v="${v}" aria-pressed="${S.sc[i]===v}" title="${['Not applicable','Low risk','Medium risk','High risk'][v]}">${v===0?'N/A':v}</button>`).join('')}</div></div>`).join('')},
+s8(){const r=ranked(),mx=Math.max(1,...r.map(score)),os=selO(),ar=areasOf(os),k=need(),alts=altO();
+ return `<div class="msg ${outOK(S.prog.target==='Leading'?'L':'E')?'ok':'warn'}">${os.length} outcomes selected · impact areas covered: ${AREA.filter(([a])=>ar.has(a)).map(x=>x[1]).join(', ')||'none'} · ${S.prog.target} needs ${k} outcomes in ${k} areas${S.sel[0]?'':' · soil health is not selected (SAI: ideally always)'}</div>`+
+ r.map((o,ix)=>{const ap=applicable(o);return `<div class="orow ${ap?'':'na'}"><input type="checkbox" style="width:22px;height:22px;accent-color:var(--g)" data-k="sel.${o}" ${S.sel[o]&&ap?'checked':''} ${ap?'':'disabled'} aria-label="${esc(OUT[o].n)}">
+ <div><b>${esc(OUT[o].n)}</b> ${dots(OUT[o].a)}<div class="small">${ap?'Rank '+(r.filter(applicable).indexOf(o)+1)+' · score '+score(o):'No practices for this production system in SAI\'s tool'}</div></div>
+ <div class="bar" aria-hidden="true"><i style="width:${(score(o)/mx*100).toFixed(0)}%"></i></div><button class="mini" data-act="why" data-o="${o}" aria-label="Why this score">i</button></div>
+ ${alts.includes(o)?`<div style="padding:0 0 8px 32px"><label class="f">Reason for choosing this lower-ranked outcome<textarea data-k="just.${o}">${esc(S.just[o]||'')}</textarea></label></div>`:''}`}).join('')},
+s9(){return selO().map(o=>`<div style="margin:10px 0 14px"><div style="display:flex;gap:8px;align-items:center"><b>${esc(OUT[o].n)}</b><button class="mini" data-act="metrics" data-o="${o}" aria-label="All metrics">i</button></div>
+ ${IND[o].map((d,i)=>`<label class="chk"><input type="checkbox" data-k="ind.${o}-${i}" ${S.ind[o+'-'+i]?'checked':''}><span>${esc(d[0])} <span class="small">→ ${esc(d[1])}</span> <span class="sc">${esc(d[4])}</span></span></label>`).join('')}
+ ${IND[o].some((_,i)=>S.ind[o+'-'+i])?'':'<div class="msg warn">Pick at least one indicator.</div>'}</div>`).join('')||'<div class="msg warn">Choose outcomes first (step 8).</div>'},
+s10(){const os=selO(),un=uncovered(),n=selP().length;
+ return `<div class="msg ${n>=need()&&!un.length?'ok':'warn'}">${n} practices selected (${S.prog.target} needs ${need()})${un.length?' · no practice yet for: '+un.map(o=>esc(OUT[o].sh)).join(', '):' · every outcome has a practice'}</div>
+ <div class="scroll"><table><thead><tr><th></th><th>Practice category</th><th>Helps your outcomes (SAI effect)</th><th></th></tr></thead><tbody>${PR.map((p,pi)=>{const os2=os.filter(o=>link(pi,o));const any=OUT.some((_,o)=>link(pi,o));if(!any)return '';
+ return `<tr><td><input type="checkbox" style="width:22px;height:22px;accent-color:var(--g)" data-k="pr.${pi}" ${S.pr[pi]?'checked':''} aria-label="${esc(p)}"></td><td>${esc(p)}</td><td><div class="chips">${os2.map(o=>`<span class="chip">${esc(OUT[o].sh)} <b>${esc(STR[pi][o]||'·')}</b></span>`).join('')||'<span class="small">none of your outcomes</span>'}</div></td><td><button class="mini" data-act="prac" data-p="${pi}" aria-label="About ${esc(p)}">i</button></td></tr>`}).join('')}</tbody></table></div>
+ <p class="small">Effect: +++ high, ++ moderate, + low, ~ mixed, − negative (OQG practice tables). Links come from SAI's Assessment Tool for "${esc(S.prog.sys)}".</p>`},
+s11(){const ks=selI();return ks.length?`<div class="scroll"><table><thead><tr><th>Indicator → metric</th><th>Where the data comes from</th><th>How often</th><th>Farmer bonus?</th></tr></thead><tbody>${ks.map(k=>{const {o,d}=indOf(k),q=oqa(k);
+ return `<tr><td><b>${esc(d[0])}</b><div class="small">${esc(OUT[o].sh)} · ${esc(d[2])}</div></td><td><select data-k="oqa.${k}.ap">${APS.map(([v,l])=>`<option value="${v}" ${q.ap===v?'selected':''}>${l}</option>`).join('')}</select>${q.ap==='regional'?'<div class="small" style="color:var(--bad)">Cannot track progress – plan another source</div>':''}</td>
+ <td><select data-k="oqa.${k}.fr">${FRQ.map(f=>`<option ${q.fr===f?'selected':''}>${f}</option>`).join('')}</select></td><td>${q.ap==='direct'?'<span class="tag ok">Yes</span>':'<span class="tag na">Group only</span>'}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="small">Only indicators measured on every farm can test one farmer's own progress. Sampled indicators still count for the group's SAI level.</p>`:'<div class="msg warn">Choose indicators first (step 9).</div>'},
+s12(){const age=S.prog.audit-S.baseYear;return `<div class="grid2"><label class="f">Baseline year<input type="number" data-k="baseYear" value="${esc(S.baseYear)}"></label><label class="f">Planned first audit<input type="number" data-k="prog.audit" value="${esc(S.prog.audit)}"></label></div>
+ <div class="msg ${age<=5&&age>=0?'ok':'bad'}">${age<=5&&age>=0?'✓':'✗'} Baseline will be ${esc(age)} years old at the first audit (maximum 5).</div>
+ <p class="small">For each indicator you still record the actual starting value; for the farmer bonus that happens in step 22.</p>`},
+s13(){return `<div class="scroll"><table><thead><tr><th>Practice</th><th class="r">Threshold</th><th>Unit</th></tr></thead><tbody>${selP().map(p=>`<tr><td>${esc(PR[p])}</td><td class="r"><input class="num" type="number" min="0" data-k="thr.${p}" value="${esc(thr(p))}"></td><td class="small">${esc(THRU[p])}</td></tr>`).join('')}</tbody></table></div>
+ <label class="f" style="max-width:420px">Minimum increase that counts as progress for an existing practice (percentage points)<input type="number" data-k="minInc" value="${esc(S.minInc)}"></label>
+ <p class="small">Defaults are examples (SAI's own example: 30% of cultivated area with minimal soil disturbance). Justify yours with regional or group data.</p>`},
+s14(){return cipItems().map(([l,ok],i)=>i<6?`<div class="chk"><span class="tag ${ok?'ok':'no'}">${ok?'✓':'✗'}</span><span>${l} <span class="small">(from earlier steps)</span></span></div>`:'').join('')+
+ cb('cip.t','One SMART target per indicator')+cb('cip.m','Yearly practice milestones for Years 1–3')+cb('cip.s','Support activities and resources for farmers')+cb('cip.p','Written process; farmers involved in building and reviewing it')},
+s17(){const ks=selI();return ks.length?`<div class="scroll"><table><thead><tr><th>Indicator</th><th>Measured again in</th></tr></thead><tbody>${ks.map(k=>{const {o,d}=indOf(k);const m=S.mon[k]||[];return `<tr><td>${esc(d[0])} <span class="small">· ${esc(OUT[o].sh)}</span></td><td>${[0,1,2].map(y=>`<label class="chk" style="display:inline-flex;margin-right:14px"><input type="checkbox" data-k="mon.${k}.${y}" ${m[y]?'checked':''}><span>Year ${y+1}</span></label>`).join('')}</td></tr>`}).join('')}</tbody></table></div>
+ ${selO().filter(o=>!monitored(o)).length?`<div class="msg warn">Not yet measured again: ${selO().filter(o=>!monitored(o)).map(o=>esc(OUT[o].sh)).join(', ')}. Without it the group stays at Engaging.</div>`:'<div class="msg ok">✓ Every outcome has been measured again.</div>'}`:'<div class="msg warn">Choose indicators first (step 9).</div>'},
+s18(){return [0,1,2].map(y=>cb('rev.'+y,`Plan reviewed with farmers after Year ${y+1}`)).join('')},
+s19(){const g=groupLv(),k=need();const items=[
+ ['Context analysis: all 12 risks scored',S.sc.every(v=>v!==null)],['Outcomes: '+selO().length+' selected across '+areasOf(selO()).size+' impact areas; alternatives justified',outOK(S.prog.target==='Leading'?'L':'E')],
+ ['Every outcome has an indicator and a measurement method',status('s9')==='done'&&status('s11')!=='warn'],['Baseline year within 5 years of the audit',status('s12')==='done'],
+ ['At least '+k+' practices, every outcome linked',status('s10')==='done'],['Practice thresholds set',status('s13')==='done'],['CIP complete',cipOK()],
+ ['Every outcome measured again with the same method',status('s17')==='done'],['CIP reviewed with farmers',reviewed()],
+ ['Group and agreements in place',status('s3')==='done'],['Due-diligence route chosen',!!S.dd],['Farm database set up',!!S.chk.f1]];
+ return `<div class="msg ${g>=(S.prog.target==='Leading'?4:S.prog.target==='Advancing'?3:2)?'ok':'warn'}">Highest level the group can currently reach: <b>${LV[g]}</b> (target ${esc(S.prog.target)}). Each farm also needs its own practices – see step 22.</div>`+items.map(([l,ok])=>`<div class="chk"><span class="tag ${ok?'ok':'no'}">${ok?'✓':'✗'}</span><span>${l}</span></div>`).join('')},
+s22(){return farmUI()}};
+const manual=new Set(['s6','s15','s16','s20','s21']);
+// ---------- farmer UI ----------
+function spark(vals,dir,st){const v=vals.map(num);const pts=v.map((x,i)=>[i,x]).filter(p=>p[1]!=null);if(pts.length<2)return '';
+ const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));const sy=y=>hi===lo?13:22-((y-lo)/(hi-lo))*18;
+ const c=st==='ok'?'var(--g)':st==='no'?'var(--bad)':'var(--mute)';
+ return `<svg class="spark" viewBox="0 0 86 26" aria-hidden="true"><polyline fill="none" stroke="${c}" stroke-width="2" points="${pts.map(p=>`${6+p[0]*24.6},${sy(p[1]).toFixed(1)}`).join(' ')}"/>${pts.map(p=>`<circle cx="${6+p[0]*24.6}" cy="${sy(p[1]).toFixed(1)}" r="2.5" fill="${c}"/>`).join('')}</svg>`}
+function farmUI(){
+ const f=F(),c=farmCalc(),r=S.rules;
+ const tag=st=>({ok:'<span class="tag ok">Passed</span>',no:'<span class="tag no">Not passed</span>',miss:'<span class="tag mid">Data missing</span>',grp:'<span class="tag na">Group only</span>',na:'<span class="tag na">Monitor only</span>',none:'<span class="tag na">Not tested</span>'}[st]);
+ const verdict=`<section class="verdict ${c.elig?'ok':'no'}" aria-live="polite"><div><h2>${c.elig?(f.loa?'Eligible for the year-3 bonus':'Eligible – provisional until the audit confirms the level'):'Not eligible for the year-3 bonus'}</h2>
+ <ul class="reasons">${c.reasons.map(([l,ok])=>`<li>${ok?'✓':'✗'} ${esc(l)}</li>`).join('')}<li>${f.loa?'✓ Level confirmed in the Letter of Attestation':'○ Level not yet confirmed by the SAI audit'}</li></ul></div>
+ <div style="text-align:right"><div class="big">${c.elig?eurha(c.bha):'€0'}</div><div class="small">${c.elig?eur(c.b)+' on '+fmt(c.ha,0)+' ha':'bonus'}</div></div></section>`;
+ const lvExp=`<div class="msg ${c.level>=3?'ok':'warn'}"><b>SAI level for this farm (indicative): ${LV[c.level]}.</b> ${c.fp.cnt} practices meet their threshold in Year 3; ${c.fp.P} show progress${c.fp.M?', '+c.fp.M+' mature':''}. The group can reach at most ${LV[c.g]}${c.g<c.fp.lv?' – that limits this farm (see step 19)':''}.</div>`;
+ const prT=`<h3 class="disp" style="font-size:18px;margin:16px 0 4px">Practices (% as in step 13)</h3><div class="scroll"><table><thead><tr><th>Practice</th><th class="r">Threshold</th><th class="r">Baseline</th><th class="r">Year 1</th><th class="r">Year 2</th><th class="r">Year 3</th><th>Mature?</th><th>Better practice?</th><th>Result</th></tr></thead><tbody>${c.fp.ps.map(x=>`<tr><td>${esc(PR[x.p])}</td><td class="r">${esc(x.t)}</td>${[0,1,2,3].map(i=>`<td class="r"><input class="num" type="number" min="0" data-k="farm.pa.${x.p}.${i}" value="${esc(x.v[i])}" aria-label="${esc(PR[x.p])} ${i?'year '+i:'baseline'}"></td>`).join('')}
+ <td><input type="checkbox" style="width:22px;height:22px;accent-color:var(--g)" data-k="farm.mat.${x.p}" ${f.mat[x.p]?'checked':''} aria-label="Mature"></td><td><input type="checkbox" style="width:22px;height:22px;accent-color:var(--g)" data-k="farm.bet.${x.p}" ${f.bet[x.p]?'checked':''} aria-label="Better practice"></td>
+ <td><span class="tag ${x.prog?'ok':x.mat?'ok':x.meets[3]?'mid':'no'}">${x.label}</span></td></tr>`).join('')}</tbody></table></div>
+ <p class="small">"Mature" = used on the same fields for the 3 years before the baseline and still maintained. "Better practice" = a better action in the same category (e.g. split N → variable-rate N).</p>`;
+ const inT=`<h3 class="disp" style="font-size:18px;margin:16px 0 4px">Indicators</h3><div class="scroll"><table><thead><tr><th>Indicator (unit)</th><th>Better when</th><th class="r">Good level</th><th class="r">Baseline</th><th class="r">Year 1</th><th class="r">Year 2</th><th class="r">Year 3</th><th>Trend</th><th>Test</th></tr></thead><tbody>${c.ot.flatMap(t=>t.ts.map(x=>{const {d}=indOf(x.k);const a=f.iv[x.k]||[];const g=(S.good||{})[x.k]??d[5];const fl=farmLevelInd(x.k);
+ return `<tr><td><b>${esc(d[0])}</b><div class="small">${esc(OUT[t.o].sh)} · ${esc(d[2])}</div></td><td class="small">${d[3]>0?'higher':d[3]<0?'lower':'in range'}</td><td class="r"><input class="num" type="number" data-k="good.${x.k}" value="${esc(g??'')}" aria-label="Good level" ${fl&&d[3]?'':'disabled'}></td>
+ ${[0,1,2,3].map(i=>`<td class="r"><input class="num" type="number" step="any" data-k="farm.iv.${x.k}.${i}" value="${esc(a[i]??'')}" aria-label="${esc(d[0])} ${i?'year '+i:'baseline'}" ${fl?'':'disabled'}></td>`).join('')}
+ <td>${spark(a,d[3],x.st)}</td><td>${tag(x.st)}<div class="small">${esc(x.txt)}</div></td></tr>`})).join('')}</tbody></table></div>`;
+ const outL=`<div class="chips" style="margin:6px 0">${c.ot.map(t=>`<span class="chip">${esc(OUT[t.o].sh)}: <b>${{ok:'passed',no:'not passed',none:'no farm test'}[t.st]}</b></span>`).join('')}</div>`;
+ const money=`<h3 class="disp" style="font-size:18px;margin:16px 0 4px">Money over 3 years</h3><div class="scroll"><table><thead><tr><th></th><th class="r">Practices counted</th><th class="r">€/ha</th><th class="r">Total</th></tr></thead><tbody>
+ ${c.years.map((y,i)=>`<tr><td>Year ${i+1}: data ${f.data[i]?'✓':'✗'} + practice premium</td><td class="r">${y.c}</td><td class="r">${fmt(y.ha)}</td><td class="r">${eur(y.tot)}</td></tr>`).join('')}
+ <tr><td>Year-3 bonus: level part (${LV[c.level]}) ${c.elig?'':'– not paid'}</td><td></td><td class="r">${fmt(c.elig?c.lvPart:0)}</td><td class="r">${eur((c.elig?c.lvPart:0)*c.ha)}</td></tr>
+ <tr><td>Year-3 bonus: outcome part (${c.passed} of ${c.tested.length} tested outcomes passed) ${c.elig?'':'– not paid'}</td><td></td><td class="r">${fmt(c.elig?c.outPart:0)}</td><td class="r">${eur((c.elig?c.outPart:0)*c.ha)}</td></tr>
+ <tr><th>Total</th><td></td><td></td><th class="r">${eur(c.total)}</th></tr></tbody></table></div>`;
+ const rules=`<details><summary>Bonus rules (programme choice, not SAI)</summary><div class="grid2" style="margin-top:8px">
+ ${[['rules.data','Data payment, €/ha per year'],['rules.prac','Practice premium, €/ha per practice'],['rules.cap','Max practices paid per year'],['rules.lvA','Level part: Advancing, €/ha'],['rules.lvL','Level part: Leading, €/ha'],['rules.lvE','Level part: Engaging, €/ha'],['rules.out','Outcome part, €/ha per outcome passed'],['rules.imp','Improvement needed, %']].map(([k,l])=>`<label class="f">${l}<input type="number" step="any" data-k="${k}" value="${esc(get(k))}"></label>`).join('')}
+ <label class="f">Minimum level for any bonus<select data-k="rules.min">${[2,3,4].map(v=>`<option value="${v}" ${Number(r.min)===v?'selected':''}>${LV[v]}</option>`).join('')}</select></label>
+ <label class="f">Compare baseline with<select data-k="rules.cmp"><option value="avg" ${r.cmp==='avg'?'selected':''}>Average of Years 2 and 3</option><option value="y3" ${r.cmp==='y3'?'selected':''}>Year 3 only</option></select></label></div></details>`;
+ return `<div class="presets"><span class="small" style="align-self:center">Examples:</span>${[['A','Farmer A: conventional start'],['B','Farmer B: slower start'],['C','Farmer C: already regenerative'],['X','Blank farmer']].map(([k,l])=>`<button class="btn sm" data-act="preset" data-p="${k}">${l}</button>`).join('')}<button class="btn sm" data-act="copy">Copy result</button></div>
+ ${verdict}<div class="grid2"><label class="f">Farmer<input type="text" data-k="farm.name" value="${esc(f.name)}"></label><label class="f">Area, ha<input type="number" min="0" data-k="farm.ha" value="${esc(f.ha)}"></label></div>
+ <div style="margin-top:8px">${cb('farm.stay','Stayed in the programme all 3 years')}${[0,1,2].map(i=>cb('farm.data.'+i,`Complete data delivered in Year ${i+1}`)).join('')}${cb('farm.waive','Documented drought, flood or fire blocked practice progress (auditor must accept the evidence)')}${cb('farm.loa','Level confirmed by the SAI audit (Letter of Attestation)')}</div>
+ ${lvExp}${prT}${inT}${outL}${money}${rules}<p class="ex">Example farmers are illustrative.</p>`}
+// ---------- render ----------
+const railEl=document.getElementById('rail'),stepsEl=document.getElementById('steps'),ov=document.getElementById('ov'),ovc=document.getElementById('ovc');
+function render(){
+ const ph=S.ui.ph;
+ railEl.innerHTML=PH.map((n,i)=>{const st=STEPS.filter(s=>s.ph===i);const dn=st.filter(s=>status(s.id)==='done').length;return `<li><button class="${i===ph?'on':''} ${dn===st.length?'full':''} ${i===5?'last':''}" data-act="ph" data-i="${i}" aria-current="${i===ph?'step':'false'}"><span class="no">${i+1}</span><span class="nm">${n}</span><span class="ct">${dn} of ${st.length} done</span></button></li>`}).join('');
+ stepsEl.innerHTML=STEPS.filter(s=>s.ph===ph).map(s=>{const st=status(s.id),open=S.ui.open===s.id,n=IDX[s.id]+1;
+ return `<article class="step ${open?'open':''}" id="${s.id}"><div class="shead"><button class="ico" data-act="info" data-s="${s.id}" aria-label="Explanation and source for step ${n}">${svg(s.ic)}</button>
+ <button class="stitle" data-act="open" data-s="${s.id}" aria-expanded="${open}"><span class="t"><span class="n">${n}</span>${esc(s.t)}</span><span class="d">${esc(s.d)}</span></button>
+ <span class="pill ${st}">${pillTxt[st]}</span></div>
+ ${open?`<div class="sbody">${W_[s.id]?W_[s.id]():`<p class="small">Tap the icon for what to do and why.</p>`}<div class="nav">${manual.has(s.id)&&isOwner()?`<button class="btn ${S.done[s.id]?'':'pri'}" data-act="tick" data-s="${s.id}">${S.done[s.id]?'Mark as not done':'Mark as done'}</button>`:''}${IDX[s.id]<STEPS.length-1?`<button class="btn ${manual.has(s.id)&&isOwner()?'':'pri'}" data-act="next" data-s="${s.id}">Next step →</button>`:''}</div></div>`:''}</article>`}).join('');
+ renderTop();
+ save()}
+function showOv(html){ovc.innerHTML=`<button class="x" data-act="close" aria-label="Close">×</button>`+html;ov.classList.add('show');ovc.querySelector('.x').focus()}
+const reqList=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function info(id){const s=STEPS[IDX[id]];showOv(`<h2 id="ovt">${IDX[id]+1}. ${esc(s.t)}</h2><h3>In plain words</h3><p>${esc(s.body)}</p><h3>Why it matters</h3><p>${esc(s.why)}</p><h3>What SAI requires</h3>${reqList(s.req)}<div class="src"><b>Source:</b> ${esc(s.src)}</div>${isOwner()?`<div class="nav"><button class="btn" data-act="tedit" data-s="${id}">Edit this text</button></div>`:''}`)}
+function critInfo(i){const c=CRIT[i];const lk=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+ showOv(`<h2 id="ovt">${esc(c.n)}</h2><p>${esc(c.obj)}</p><h3>Score 1 – low risk</h3><p class="pre">${esc(c.s[0])}</p><h3>Score 2 – medium risk</h3><p class="pre">${esc(c.s[1])}</p><h3>Score 3 – high risk</h3><p class="pre">${esc(c.s[2])}</p><h3>Evidence you can use</h3><p class="pre"><b>Level 1 (farm data):</b> ${esc(c.ev[0])}</p><p class="pre"><b>Level 2 (supply shed):</b> ${esc(c.ev[1])}</p><p class="pre"><b>Level 3 (public data):</b> ${esc(c.ev[2])}</p><h3>Databases</h3><p class="pre small">${lk(c.db)}</p><h3>Feeds these outcomes (SAI weight)</h3>${reqList(OUT.map((o,j)=>W[i][j]?o.n+' × '+W[i][j]:'').filter(Boolean))}<div class="src"><b>Source:</b> Context Analysis Guide v2.0, Material Criteria Table · weights from Assessment Tool v2.0</div>`)}
+function whyInfo(o){showOv(`<h2 id="ovt">${esc(OUT[o].n)}: score ${score(o)}</h2><p>Score = sum of (your risk score × SAI's link weight). Only links with weight 1 or 2 count.</p><div class="scroll"><table><thead><tr><th>Risk</th><th class="r">Your score</th><th class="r">Weight</th><th class="r">Points</th></tr></thead><tbody>${CRIT.map((c,i)=>W[i][o]?`<tr><td>${esc(c.n)}</td><td class="r">${S.sc[i]??'–'}</td><td class="r">${W[i][o]}</td><td class="r">${(S.sc[i]||0)*W[i][o]}</td></tr>`:'').join('')}</tbody></table></div><p>Impact areas: ${AREA.filter(([a])=>OUT[o].a.includes(a)).map(x=>x[1]).join(', ')}.</p><div class="src"><b>Source:</b> FIG p.27 · Assessment Tool v2.0, Outcomes sheet</div>`)}
+function metInfo(o){showOv(`<h2 id="ovt">${esc(OUT[o].n)}</h2><p>Indicators and the metric used here. Scalability is SAI's own rating. Other metrics are allowed.</p>${reqList(IND[o].map(d=>`${d[0]}: ${d[1]} (${d[4]})`))}<div class="src"><b>Source:</b> OQG p.${OQGP[o]} · FIG p.29</div>`)}
+function pracInfo(p){showOv(`<h2 id="ovt">${esc(PR[p])}</h2><p>Outcomes this practice is linked to for "${esc(S.prog.sys)}", with SAI's expected effect:</p>${reqList(OUT.map((o,j)=>link(p,j)?`${o.n}: ${STR[p][j]||'linked'}`:'').filter(Boolean))}<p>Threshold in this programme: ${esc(thr(p))} (${esc(THRU[p])}). On-farm actions for each category are listed in SAI's RT Technical Components.</p><div class="src"><b>Source:</b> Assessment Tool v2.0 (practice links) · OQG practice tables · FIG p.35–36</div>`)}
+function mapInfo(){showOv(`<h2 id="ovt">How it fits together</h2><div class="chain"><div><b>Impact area</b>4 themes</div><div><b>Outcome</b>8 · pick 2 or 4</div><div><b>Indicator</b>≥1 per outcome</div><div><b>Metric</b>exact measure</div></div><div class="chain act"><div><b>Practice</b>16 categories</div><div><b>Threshold</b>when it counts</div><div><b>Baseline</b>start value</div><div><b>Target</b>SMART goal</div></div>
+<h3>The 10 steps of SAI's guide, mapped to this tool</h3>${reqList(['Steps 1–2: purpose, roles, group, due diligence, farm database → phase 1','Steps 3–4: context analysis and outcomes → steps 7–8','Step 5: indicators and measurement method → steps 9, 11','Step 6: baselines → step 12','Step 7: practices, thresholds, CIP → steps 10, 13, 14','Step 8: work with farmers → step 15 (Engaging possible)','Steps 9–10: monitor and review → phase 4 (Advancing / Leading possible)','Section 4: verification and claims → phase 5'])}
+<h3>Levels in one line each</h3>${reqList(['On-boarding: risks scored, 2 outcomes in 2 areas (internal only)','Engaging: + baselines, CIP, 2 practices per farm','Advancing: + outcomes measured again, practices progressed','Leading: + 4 outcomes in 4 areas, 4 practices per farm'])}<div class="src"><b>Source:</b> FIG p.8, 10–11 · OQG p.6–7 · CIG p.6</div>`)}
+// ---------- events ----------
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='close'||(a==='ov')){ov.classList.remove('show');return}
+ if(a==='ph'){S.ui.ph=+b.dataset.i;const first=STEPS.find(s=>s.ph===S.ui.ph);S.ui.open=first.id;render();return}
+ if(a==='open'){S.ui.open=S.ui.open===b.dataset.s?'':b.dataset.s;render();return}
+ if(a==='info'){info(b.dataset.s);return}
+ if(a==='crit'){critInfo(+b.dataset.i);return}
+ if(a==='why'){whyInfo(+b.dataset.o);return}
+ if(a==='metrics'){metInfo(+b.dataset.o);return}
+ if(a==='prac'){pracInfo(+b.dataset.p);return}
+ if(a==='map'){mapInfo();return}
+ if(a==='score'){S.sc[+b.dataset.i]=+b.dataset.v;render();return}
+ if(a==='tick'){S.done[b.dataset.s]=!S.done[b.dataset.s];render();return}
+ if(a==='next'){const i=IDX[b.dataset.s];if(manual.has(b.dataset.s)&&isOwner())S.done[b.dataset.s]=true;const n=STEPS[i+1];S.ui.ph=n.ph;S.ui.open=n.id;render();const el=document.getElementById(n.id);if(el)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ if(a==='preset'){S.farm=cloneP(b.dataset.p);render();return}
+ if(a==='example'){const k={ui:S.ui,farm:S.farm};S=D();initMon();Object.assign(S,k);render();return}
+ if(a==='blank'){const k={ui:S.ui,farm:S.farm};S=BLANK();Object.assign(S,k);render();return}
+ if(a==='owner'){ownerDlg();return}
+ if(a==='osave'){const g=id=>(document.getElementById(id).value||'').trim();const tok=g('o-token');if(!tok){OWN=null;ls.del(OKEY)}else{OWN={name:g('o-name'),repo:g('o-repo').replace(/^https?:\/\/github\.com\//,'').replace(/\/+$/,''),branch:g('o-branch')||'main',path:g('o-path')||'settings.json',token:tok};ls.set(OKEY,OWN);const dr=ls.get(DKEY);if(dr&&dr.s&&!dirty()){applyShared(dr.s);TXT=dr.t||{};applyTxt()}}ov.classList.remove('show');PUBST={st:'',msg:''};render();return}
+ if(a==='ologout'){OWN=null;ls.del(OKEY);resetToPub();ov.classList.remove('show');render();return}
+ if(a==='publish'){publish();return}
+ if(a==='discard'){if(isOwner()&&!confirmDiscard){confirmDiscard=true;renderTop();return}confirmDiscard=false;ls.del(DKEY);resetToPub();PUBST={st:'',msg:''};render();return}
+ if(a==='nodiscard'){confirmDiscard=false;renderTop();return}
+ if(a==='tedit'){textEdit(b.dataset.s);return}
+ if(a==='tsave'){const id=b.dataset.s,o=ORIG[id],g=x=>document.getElementById('t-'+x).value;const v={t:g('t').trim(),d:g('d').trim(),body:g('body').trim(),why:g('why').trim(),req:g('req').split('\n').map(x=>x.trim()).filter(Boolean),src:g('src').trim()};const diff={};Object.keys(v).forEach(f=>{if(JSON.stringify(v[f])!==JSON.stringify(o[f]))diff[f]=v[f]});if(Object.keys(diff).length)TXT={...TXT,[id]:diff};else{TXT={...TXT};delete TXT[id]}applyTxt();render();info(id);return}
+ if(a==='treset'){const id=b.dataset.s;TXT={...TXT};delete TXT[id];applyTxt();render();info(id);return}
+ if(a==='copy'){const c=farmCalc(),f=F();const t=[`${f.name} (${f.ha} ha)`,`SAI level (indicative): ${LV[c.level]}`,`Practices meeting threshold in Year 3: ${c.fp.cnt}; with progress: ${c.fp.P}; mature: ${c.fp.M}`,...c.ot.map(o=>`${OUT[o.o].sh}: ${{ok:'passed',no:'not passed',none:'no farm test'}[o.st]}`),`Eligible: ${c.elig?'yes':'no'}${c.elig&&!f.loa?' (provisional until audit)':''}`,`Year-3 bonus: ${c.elig?eurha(c.bha)+' = '+eur(c.b):'€0'}`,`Total over 3 years: ${eur(c.total)}`].join('\n');
+  const done=()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy result'},1500)};
+  try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent='Copy not allowed here'})}catch(err){b.textContent='Copy not allowed here'}return}
+});
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('show')});
+document.addEventListener('change',e=>{
+ const el=e.target.closest('[data-k]');if(!el)return;const k=el.dataset.k;let v;
+ if(el.type==='checkbox')v=el.checked;else if(el.type==='number'){v=el.value===''?null:Number(el.value)}else v=el.value;
+ if(k.startsWith('farm.pa.')||k.startsWith('farm.iv.')){const [, kind, key, i]=k.split('.');const f=F();f[kind][key]=f[kind][key]||[null,null,null,null];f[kind][key][+i]=v;render();return}
+ if(k.startsWith('good.')){S.good=S.good||{};S.good[k.slice(5)]=v;render();return}
+ if(k.startsWith('farm.data.')){F().data[+k.split('.')[2]]=v?1:0;render();return}
+ if(k.startsWith('oqa.')){const [,key,f]=k.split('.');S.oqa[key]={...oqa(key),[f]:v};render();return}
+ if(k.startsWith('mon.')){const [,key,y]=k.split('.');S.mon[key]=S.mon[key]||[false,false,false];S.mon[key][+y]=v;render();return}
+ set(k,v);render()});
+// default monitoring for the example: yearly indicators measured every year, slow ones in year 3
+function initMon(){selI().forEach(k=>{const fr=oqa(k).fr;S.mon[k]=fr==='Every year'?[true,true,true]:[false,false,true]})}
+// ---------- shared settings: load, owner, publish ----------
+const toolsEl=document.getElementById('tools'),statusEl=document.getElementById('status');
+const fmtWhen=iso=>{try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}};
+async function fetchPub(){try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),5000);const r=await fetch('settings.json?v='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(tm);if(!r.ok)return null;const j=await r.json();return j&&j.settings&&typeof j.settings==='object'?j:null}catch(e){return null}}
+function startFrom(pub){S=D();TXT={};if(pub){applyShared(pub.settings);TXT=pub.txt&&typeof pub.txt==='object'?pub.txt:{}}else initMon();applyTxt();PUB=pub;PUBJ=sharedJ()}
+function resetToPub(){const k={ui:S.ui,farm:S.farm};startFrom(PUB);Object.assign(S,k)}
+function renderTop(){
+ const own=isOwner(),dt=dirty();
+ toolsEl.innerHTML=`<button class="btn" data-act="map">How it fits together</button>`+(own?`<button class="btn" data-act="example">Load example</button><button class="btn" data-act="blank">Start blank</button>`:'');
+ const when=PUB?`Programme settings published ${esc(fmtWhen(PUB.publishedAt))}${PUB.publishedBy?' by '+esc(PUB.publishedBy):''}.`:'Showing the built-in example settings; nothing has been published yet.';
+ let h;
+ if(own){
+  const busy=PUBST.st==='busy';
+  const btns=confirmDiscard?`<button class="btn pri" data-act="discard">Yes, discard my changes</button><button class="btn" data-act="nodiscard">Keep them</button>`:
+   `${dt||!PUB?`<button class="btn pri" data-act="publish" ${busy?'disabled':''}>${busy?'Publishing…':'Publish for everyone'}</button>`:''}${dt?`<button class="btn" data-act="discard">Discard my changes</button>`:''}<button class="btn" data-act="owner">Owner settings</button>`;
+  h=`<div class="stl"><span class="badge">Owner</span> ${dt?'<b>You have unpublished changes.</b> Only you see them until you publish.':when}</div><div class="tools">${btns}</div>`;
+ }else if(dt){
+  h=`<div class="stl"><b>You are trying out changes.</b> They are only on your screen and disappear when you reload. ${when}</div><div class="tools"><button class="btn" data-act="discard">Back to published settings</button></div>`;
+ }else h=`<div class="stl small">${when}</div>`;
+ if(PUBST.msg&&!(dt&&PUBST.st==='ok'))h+=`<div class="msg ${PUBST.st==='ok'?'ok':PUBST.st==='err'?'bad':'warn'}" style="flex-basis:100%;margin:2px 0 0">${esc(PUBST.msg)}</div>`;
+ statusEl.innerHTML=h;statusEl.className='status'+(own||dt?' strong':'')}
+const b64=str=>{const by=new TextEncoder().encode(str);let o='';for(let i=0;i<by.length;i+=0x8000)o+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(o)};
+const ghErr=c=>({401:'GitHub did not accept the token (expired or mistyped).',403:'The token cannot write to this repository. It needs "Contents: Read and write".',404:'Repository or branch not found, or the token cannot see it. Check "owner/repository" and the branch name in Owner settings.',409:'GitHub reported a conflict. Please try again.',422:'GitHub rejected the update. Please try again.'}[c]||'GitHub answered with error '+c+'.');
+function guessRepo(){const h=location.hostname;if(!h.endsWith('.github.io'))return '';const user=h.split('.')[0];const seg=location.pathname.split('/').filter(Boolean)[0];return seg&&!/\.html?$/i.test(seg)?user+'/'+seg:user+'/'+h}
+async function publish(){
+ const o=OWN;if(!o||!o.token||!o.repo){ownerDlg('Add the repository and your GitHub token first.');return}
+ const at=new Date().toISOString();
+ const doc={app:'rt-navigator',v:1,publishedAt:at,publishedBy:o.name||'',settings:pick(S),txt:TXT};
+ const api='https://api.github.com/repos/'+o.repo.split('/').map(encodeURIComponent).join('/')+'/contents/'+(o.path||'settings.json').split('/').map(encodeURIComponent).join('/');
+ const H={Authorization:'Bearer '+o.token,Accept:'application/vnd.github+json'};
+ PUBST={st:'busy',msg:''};renderTop();
+ try{
+  let sha;
+  const g=await fetch(api+'?ref='+encodeURIComponent(o.branch||'main')+'&t='+Date.now(),{headers:H,cache:'no-store'});
+  if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error(ghErr(g.status));
+  const p=await fetch(api,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:'Update RT programme settings'+(o.name?' ('+o.name+')':''),content:b64(JSON.stringify(doc,null,1)),branch:o.branch||'main',...(sha?{sha}:{})})});
+  if(!p.ok)throw new Error(ghErr(p.status));
+  PUB=doc;PUBJ=sharedJ();ls.del(DKEY);
+  PUBST={st:'ok',msg:'Saved to GitHub. The site refreshes in about a minute; this message changes to "Live for everyone" when it has.'};render();
+  waitLive(at);
+ }catch(err){PUBST={st:'err',msg:'Not published. '+(err&&err.message&&!/fetch/i.test(err.message)?err.message:'Could not reach GitHub from this network.')};renderTop()}}
+async function waitLive(at){const ms=Number(window.RT_POLL_MS)||10000;for(let i=0;i<24;i++){await new Promise(r=>setTimeout(r,ms));const p=await fetchPub();if(p&&p.publishedAt===at){PUBST={st:'ok',msg:'Live for everyone ✓ Anyone opening or reloading the link now sees these settings.'};renderTop();return}}
+ PUBST={st:'warn',msg:'Saved on GitHub, but the website has not refreshed yet. Check that GitHub Pages is switched on (repository Settings → Pages) and reload in a few minutes.'};renderTop()}
+function ownerDlg(note){const o=OWN||{};showOv(`<h2 id="ovt">Programme owner</h2>
+<p>Sign in on your own laptop to change what everyone sees. Your edits stay a private draft until you click "Publish for everyone". Viewers' farmer entries always stay private on their own laptops.</p>
+${note?`<div class="msg warn">${esc(note)}</div>`:''}
+<div class="grid2"><label class="f">Your name (shown as "published by")<input type="text" id="o-name" value="${esc(o.name||'')}"></label>
+<label class="f">GitHub repository (owner/name)<input type="text" id="o-repo" value="${esc(o.repo||guessRepo())}" placeholder="yourname/rt-guide"></label>
+<label class="f">Branch<input type="text" id="o-branch" value="${esc(o.branch||'main')}"></label>
+<label class="f">Settings file in the repository<input type="text" id="o-path" value="${esc(o.path||'settings.json')}"></label></div>
+<label class="f">GitHub access token<input type="password" id="o-token" value="${esc(o.token||'')}" autocomplete="off" placeholder="github_pat_…"></label>
+<p class="small">Kept only in this browser on this laptop. Use a fine-grained token limited to this one repository, with "Contents: Read and write" and an expiry date. Leave it empty and save to sign out.</p>
+<div class="nav"><button class="btn pri" data-act="osave">Save</button>${isOwner()?'<button class="btn" data-act="ologout">Sign out on this laptop</button>':''}</div>
+<details><summary>How to get the token (2 minutes)</summary><ol><li>On github.com click your photo → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li><li>Give it a name (e.g. "RT guide") and an expiry date.</li><li>Repository access: Only select repositories → choose this tool's repository.</li><li>Permissions → Repository permissions → Contents: Read and write.</li><li>Generate the token, copy it and paste it above.</li></ol></details>
+<details><summary>How publishing works</summary><ul><li>Settings, ticks, bonus rules and step texts you change are kept as a draft on this laptop.</li><li>"Publish for everyone" saves them as settings.json in your GitHub repository; GitHub Pages refreshes the site in about a minute.</li><li>Viewers can try changes on their screen, but they cannot change the published version.</li><li>To change the page itself (design, new features), replace index.html in the repository. settings.json is kept.</li></ul></details>`)}
+function textEdit(id){const s=STEPS[IDX[id]];showOv(`<h2 id="ovt">Edit step ${IDX[id]+1}</h2><p class="small">Saved to your draft. Everyone sees it after you publish.</p>
+<label class="f">Title<input type="text" id="t-t" value="${esc(s.t)}"></label>
+<label class="f">One-line instruction<input type="text" id="t-d" value="${esc(s.d)}"></label>
+<label class="f">In plain words<textarea id="t-body" rows="5">${esc(s.body)}</textarea></label>
+<label class="f">Why it matters<textarea id="t-why" rows="3">${esc(s.why)}</textarea></label>
+<label class="f">What SAI requires (one point per line)<textarea id="t-req" rows="7">${esc(s.req.join('\n'))}</textarea></label>
+<label class="f">Source<input type="text" id="t-src" value="${esc(s.src)}"></label>
+<div class="nav"><button class="btn pri" data-act="tsave" data-s="${id}">Save to draft</button><button class="btn" data-act="info" data-s="${id}">Cancel</button>${TXT[id]?`<button class="btn" data-act="treset" data-s="${id}">Restore original text</button>`:''}</div>`)}
+async function boot(){
+ stepsEl.innerHTML='<p class="small">Loading programme settings…</p>';
+ const pub=await fetchPub();startFrom(pub);
+ const loc=ls.get(LKEY);if(loc){if(loc.ui&&typeof loc.ui==='object')S.ui={...S.ui,...loc.ui};if(loc.farm&&typeof loc.farm==='object')S.farm=loc.farm}
+ if(!S.farm)S.farm=cloneP('A');
+ if(isOwner()){const dr=ls.get(DKEY);if(dr&&dr.s){applyShared(dr.s);TXT=dr.t&&typeof dr.t==='object'?dr.t:{};applyTxt();if((dr.base||null)!==(PUB?PUB.publishedAt:null))PUBST={st:'warn',msg:'The published version changed after you started this draft. Publishing will replace it with your draft.'}}}
+ render()}
+boot();
+}
+</script>
+</body>
+</html>
